@@ -2,12 +2,13 @@
 
 # Data engineering and cloud portfolio
 
-Seven projects: an automated data platform, streaming, orchestration, a lakehouse, an asset-based stack, serverless and Kubernetes.
+Eight projects: an automated data platform, change data capture, streaming, orchestration, a lakehouse, an asset-based stack, serverless and Kubernetes.
 Each one has code, tests, a CI workflow and results measured in a real run.
 
 | Measured result | Project | Evidence |
 |---|---|---|
 | **20 of 20** official rates reproduced by a weekly pipeline, 37 dbt tests and audited publication | [Ecuador Labor Observatory](observatorio-laboral-ec/README.md) | [Runs](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/observatorio-laboral-ec-pipeline.yml) |
+| **0 rows different** from PostgreSQL after 167,793 live changes and 9 injected failures | [CDC from live Wikipedia](cdc-wikipedia-delta/README.md) | [Verification](cdc-wikipedia-delta/reports/verificacion.json) · [incidents](cdc-wikipedia-delta/reports/incidentes.json) |
 | **0 duplicates and 0 lost** in bronze and silver after 3 `docker kill` (2.9 million messages); main run with 11.4 million events | [GitHub activity streaming](streaming-github-redpanda-spark/README.md) | [Recovery](streaming-github-redpanda-spark/reports/metricas/recuperacion/verificacion.json) · [main run](streaming-github-redpanda-spark/reports/metricas/principal/verificacion.json) |
 | **410** backfill runs and 6,405 logged quality checks | [Scheduled ingestion with Airflow](airflow-apis-postgres/README.md) | [Results](airflow-apis-postgres/reports/resultados.json) |
 | **3 of 7** checks fail on a defective day, and `main` does not change (write-audit-publish) | [Lakehouse](lakehouse-iceberg-trino-nessie/README.md) | [Branches](lakehouse-iceberg-trino-nessie/reports/iceberg/05_ramas_nessie.json) |
@@ -17,7 +18,7 @@ Each one has code, tests, a CI workflow and results measured in a real run.
 
 | If you are looking for… | Go to |
 |---|---|
-| **Data engineering** | [Observatory](observatorio-laboral-ec/README.md): dbt and a weekly pipeline · [Streaming](streaming-github-redpanda-spark/README.md): Spark and Delta · [Airflow](airflow-apis-postgres/README.md): backfills and quality |
+| **Data engineering** | [Observatory](observatorio-laboral-ec/README.md): dbt and a weekly pipeline · [CDC](cdc-wikipedia-delta/README.md): logical replication to Delta · [Streaming](streaming-github-redpanda-spark/README.md): Spark and Delta · [Airflow](airflow-apis-postgres/README.md): backfills and quality |
 | **Cloud and DevOps** | [Kubernetes](kubernetes-api-clima/README.md): Helm, HPA, Prometheus · [Serverless](serverless-sismos-localstack/README.md): Terraform, Lambda, LocalStack |
 | **A live demo** | [Ecuador Labor Observatory app](https://observatorio-laboral-ec.streamlit.app/?lang=en) ([project](observatorio-laboral-ec/README.md)) |
 | **CI and automation** | [Workflows](.github/workflows) · [runs](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions) |
@@ -29,6 +30,7 @@ Each one has code, tests, a CI workflow and results measured in a real run.
 | Project | What it is | CI | Tests |
 |---|---|---|---|
 | [Ecuador Labor Observatory](observatorio-laboral-ec/README.md) (featured) | Survey microdata to PostgreSQL, dbt, a containerized API, a public app and a drift monitor | [![CI](https://img.shields.io/github/actions/workflow/status/GUAR-NIX/PORTAFOLIO-CLOUD/observatorio-laboral-ec.yml?branch=main&label=CI)](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/observatorio-laboral-ec.yml) | [tests](observatorio-laboral-ec/tests) |
+| [CDC from live Wikipedia](cdc-wikipedia-delta/README.md) | PostgreSQL logical replication to Delta Lake with a decoder written from scratch, exactly once, with crashes injected during a live capture | [![CI](https://img.shields.io/github/actions/workflow/status/GUAR-NIX/PORTAFOLIO-CLOUD/cdc-wikipedia-delta.yml?branch=main&label=CI)](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/cdc-wikipedia-delta.yml) | [tests](cdc-wikipedia-delta/tests) |
 | [GitHub activity streaming](streaming-github-redpanda-spark/README.md) | Redpanda, Spark Structured Streaming and Delta Lake, exactly once | [![CI](https://img.shields.io/github/actions/workflow/status/GUAR-NIX/PORTAFOLIO-CLOUD/streaming-github-redpanda-spark.yml?branch=main&label=CI)](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/streaming-github-redpanda-spark.yml) | [tests](streaming-github-redpanda-spark/tests) |
 | [Scheduled ingestion with Airflow](airflow-apis-postgres/README.md) | Three Airflow 3.3 DAGs load weather for 13 cities and 10 World Bank indicators into PostgreSQL, with quality checks that stop the DAG | [![CI](https://img.shields.io/github/actions/workflow/status/GUAR-NIX/PORTAFOLIO-CLOUD/airflow-apis-postgres.yml?branch=main&label=CI)](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/airflow-apis-postgres.yml) | [tests](airflow-apis-postgres/tests) |
 | [Lakehouse with Iceberg, Trino and Nessie](lakehouse-iceberg-trino-nessie/README.md) | Time travel, schema and partition evolution, compaction and write-audit-publish with branches | [![CI](https://img.shields.io/github/actions/workflow/status/GUAR-NIX/PORTAFOLIO-CLOUD/lakehouse-iceberg-trino-nessie.yml?branch=main&label=CI)](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/lakehouse-iceberg-trino-nessie.yml) | [tests](lakehouse-iceberg-trino-nessie/tests) |
@@ -39,7 +41,7 @@ Each one has code, tests, a CI workflow and results measured in a real run.
 ## What was deployed and what was not
 
 - **Public:** the observatory app, its dashboard and its weekly pipeline, on free cloud tiers.
-- **Local or emulated:** everything else runs on Docker, kind or LocalStack. Terraform for AWS and GCP in the lakehouse, streaming
+- **Local or emulated:** everything else runs on Docker, kind, LocalStack or a local PostgreSQL. Terraform for AWS and GCP in the lakehouse, streaming
   and Dagster projects is validated in CI and was never applied; cost figures are estimates.
 - Load and latency figures come from a laptop and are not production capacity.
 

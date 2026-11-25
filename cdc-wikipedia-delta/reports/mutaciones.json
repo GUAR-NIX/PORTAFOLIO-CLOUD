@@ -1,0 +1,104 @@
+{
+  "control_sin_fallos": true,
+  "roturas": 8,
+  "detectadas": 8,
+  "detalle": [
+    {
+      "rotura": "(sin cambios: control)",
+      "pruebas_que_fallan": []
+    },
+    {
+      "rotura": "bronce no descarta lo repetido",
+      "pruebas_que_fallan": [
+        "test_lote_solapado_solo_escribe_lo_nuevo",
+        "test_morir_en_el_peor_momento_y_recibir_todo_otra_vez[tras_bronce]",
+        "test_morir_en_el_peor_momento_y_recibir_todo_otra_vez[tras_plata]",
+        "test_muerte_en_el_peor_momento[tras_bronce]",
+        "test_muerte_en_el_peor_momento[tras_plata]",
+        "test_repetir_el_mismo_lote_no_cambia_nada"
+      ]
+    },
+    {
+      "rotura": "plata no se pone al día",
+      "pruebas_que_fallan": [
+        "test_borrado_y_reaparicion",
+        "test_columna_nueva_en_caliente",
+        "test_columna_nueva_en_caliente",
+        "test_compactar_no_cambia_el_contenido",
+        "test_el_verificador_detecta_un_lago_alterado",
+        "test_instantanea_interrumpida_se_rehace",
+        "test_lote_solapado_solo_escribe_lo_nuevo",
+        "test_morir_en_el_peor_momento_y_recibir_todo_otra_vez[tras_bronce]",
+        "test_morir_en_el_peor_momento_y_recibir_todo_otra_vez[tras_plata]",
+        "test_muerte_en_el_peor_momento[tras_bronce]",
+        "test_muerte_en_el_peor_momento[tras_plata]",
+        "test_muertes_subitas_repetidas",
+        "test_renombrar_es_borrar_y_dar_de_alta_en_orden",
+        "test_repetir_el_mismo_lote_no_cambia_nada",
+        "test_replica_identica_con_instantanea_borrados_y_renombres",
+        "test_viajar_en_el_tiempo"
+      ]
+    },
+    {
+      "rotura": "se confirma a PostgreSQL antes de escribir",
+      "pruebas_que_fallan": [
+        "test_el_verificador_detecta_un_lago_alterado",
+        "test_instantanea_interrumpida_se_rehace",
+        "test_muerte_en_el_peor_momento[tras_bronce]",
+        "test_muerte_en_el_peor_momento[tras_plata]"
+      ]
+    },
+    {
+      "rotura": "dentro de una transacción se ignora el orden",
+      "pruebas_que_fallan": [
+        "test_columna_nueva_en_caliente",
+        "test_dentro_de_una_transaccion_manda_la_secuencia",
+        "test_el_verificador_detecta_un_lago_alterado",
+        "test_instantanea_interrumpida_se_rehace",
+        "test_muerte_en_el_peor_momento[tras_bronce]",
+        "test_muerte_en_el_peor_momento[tras_plata]",
+        "test_muertes_subitas_repetidas",
+        "test_replica_identica_con_instantanea_borrados_y_renombres"
+      ]
+    },
+    {
+      "rotura": "plata ignora los borrados",
+      "pruebas_que_fallan": [
+        "test_borrado_y_reaparicion",
+        "test_instantanea_interrumpida_se_rehace",
+        "test_morir_en_el_peor_momento_y_recibir_todo_otra_vez[tras_bronce]",
+        "test_morir_en_el_peor_momento_y_recibir_todo_otra_vez[tras_plata]",
+        "test_muerte_en_el_peor_momento[tras_bronce]",
+        "test_muerte_en_el_peor_momento[tras_plata]",
+        "test_muertes_subitas_repetidas",
+        "test_renombrar_es_borrar_y_dar_de_alta_en_orden",
+        "test_replica_identica_con_instantanea_borrados_y_renombres"
+      ]
+    },
+    {
+      "rotura": "renombrar no borra la clave vieja",
+      "pruebas_que_fallan": [
+        "test_columna_nueva_en_caliente",
+        "test_el_verificador_detecta_un_lago_alterado",
+        "test_instantanea_interrumpida_se_rehace",
+        "test_muerte_en_el_peor_momento[tras_bronce]",
+        "test_muerte_en_el_peor_momento[tras_plata]",
+        "test_muertes_subitas_repetidas",
+        "test_renombrar_es_borrar_y_dar_de_alta_en_orden",
+        "test_replica_identica_con_instantanea_borrados_y_renombres"
+      ]
+    },
+    {
+      "rotura": "se da por buena una copia inicial a medias",
+      "pruebas_que_fallan": [
+        "test_instantanea_interrumpida_se_rehace"
+      ]
+    },
+    {
+      "rotura": "la copia inicial no usa la instantánea de la ranura",
+      "pruebas_que_fallan": [
+        "test_replica_identica_con_instantanea_borrados_y_renombres"
+      ]
+    }
+  ]
+}
