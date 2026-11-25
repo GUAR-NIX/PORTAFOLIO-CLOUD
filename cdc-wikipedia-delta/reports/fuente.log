@@ -1,0 +1,73 @@
+2026-11-25 11:33:55,553 fuente conectado
+2026-11-25 11:33:55,662 fuente 1 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:33:59,459 fuente 100 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:35:25,352 fuente 2000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:36:51,970 fuente 4000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:38:18,140 fuente 6000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:39:36,852 fuente 8000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:41:02,001 fuente 10000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:42:18,685 fuente 12000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:43:41,204 fuente 14000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:44:55,899 fuente 16000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:46:18,498 fuente 18000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:47:42,056 fuente 20000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:48:57,133 fuente 22000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:48:57,746 fuente reconexión en 2 s: ChunkedEncodingError
+2026-11-25 11:49:01,716 fuente conectado (reanudado)
+2026-11-25 11:49:01,751 fuente 1 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:49:02,127 fuente 100 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:50:02,350 fuente reconexión en 2 s: ConnectionError
+2026-11-25 11:50:19,381 fuente reconexión en 2 s: ConnectionError
+2026-11-25 11:50:22,325 fuente conectado (reanudado)
+2026-11-25 11:50:22,338 fuente 1 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:50:22,790 fuente 100 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:50:51,630 fuente 2000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:52:00,880 fuente 4000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:53:24,755 fuente 6000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:54:52,388 fuente 8000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:55:45,628 fuente reconexión en 2 s: ChunkedEncodingError
+2026-11-25 11:55:48,709 fuente conectado (reanudado)
+2026-11-25 11:55:48,718 fuente 1 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:55:49,265 fuente 100 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:56:32,503 fuente 2000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:57:55,485 fuente 4000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 11:59:21,413 fuente 6000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:00:47,218 fuente 8000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:02:10,204 fuente 10000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:03:33,393 fuente 12000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:03:55,547 fuente reconexión en 2 s: InterfaceError
+2026-11-25 12:03:59,573 fuente reconexión en 2 s: OperationalError
+2026-11-25 12:04:03,617 fuente reconexión en 2 s: OperationalError
+2026-11-25 12:04:07,628 fuente reconexión en 2 s: OperationalError
+2026-11-25 12:04:11,181 fuente reconexión en 2 s: OperationalError
+2026-11-25 12:04:14,427 fuente conectado (reanudado)
+2026-11-25 12:04:14,469 fuente 1 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:04:14,932 fuente 100 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:05:24,724 fuente 2000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:06:46,559 fuente 4000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:08:06,876 fuente 6000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:09:29,642 fuente 8000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:11:02,499 fuente 10000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:13:15,061 fuente 12000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:13:18,626 fuente reconexión en 2 s: ChunkedEncodingError
+2026-11-25 12:13:21,507 fuente conectado (reanudado)
+2026-11-25 12:13:21,558 fuente 1 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:13:22,102 fuente 100 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:14:39,067 fuente 2000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:16:00,535 fuente 4000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:17:21,855 fuente 6000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:18:42,527 fuente 8000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:20:12,546 fuente 10000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:21:24,424 fuente 12000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:22:49,829 fuente 14000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:24:00,717 fuente 16000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:25:23,236 fuente 18000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:26:18,367 fuente reconexión en 2 s: ChunkedEncodingError
+2026-11-25 12:26:21,630 fuente conectado (reanudado)
+2026-11-25 12:26:21,677 fuente 1 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:26:22,229 fuente 100 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:27:48,418 fuente 2000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:29:17,302 fuente 4000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:30:46,765 fuente 6000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:32:11,423 fuente 8000 eventos aplicados en esta conexión, 0 repetidos descartados
+2026-11-25 12:33:41,658 fuente 10000 eventos aplicados en esta conexión, 0 repetidos descartados

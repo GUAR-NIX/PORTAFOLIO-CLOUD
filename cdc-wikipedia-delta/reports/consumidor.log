@@ -1,0 +1,21 @@
+2026-11-25 11:35:23,712 consumidor instantánea inicial: {'pagina': 1742, 'proyecto': 78}
+2026-11-25 11:35:23,737 consumidor replicando
+2026-11-25 11:39:58,894 consumidor replicando
+2026-11-25 11:44:45,784 consumidor replicando
+2026-11-25 11:44:48,512 consumidor plata/pagina puesta al día: 95 claves
+2026-11-25 11:44:48,595 consumidor replicando
+2026-11-25 11:59:09,698 consumidor plata/pagina puesta al día: 66 claves
+2026-11-25 11:59:09,881 consumidor replicando
+2026-11-25 11:59:13,891 consumidor replicando
+2026-11-25 12:03:55,538 consumidor conexión perdida (DatabaseError): reintento en 1 s
+2026-11-25 12:03:58,567 consumidor conexión perdida (OperationalError): reintento en 1 s
+2026-11-25 12:04:01,583 consumidor conexión perdida (OperationalError): reintento en 1 s
+2026-11-25 12:04:04,607 consumidor conexión perdida (OperationalError): reintento en 1 s
+2026-11-25 12:04:07,628 consumidor conexión perdida (OperationalError): reintento en 1 s
+2026-11-25 12:04:10,649 consumidor conexión perdida (OperationalError): reintento en 1 s
+2026-11-25 12:04:12,073 consumidor replicando
+2026-11-25 12:09:58,178 consumidor replicando
+2026-11-25 12:18:22,392 consumidor replicando
+2026-11-25 12:23:12,918 consumidor plata/proyecto puesta al día: 20 claves
+2026-11-25 12:23:12,933 consumidor replicando
+2026-11-25 12:27:57,993 consumidor replicando

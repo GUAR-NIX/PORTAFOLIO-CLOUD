@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDC Wikipedia → Delta</title>
+<style>
+:root{--bg:#f9f9f7;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--grid:#e1e0d9;--line:#2a78d6;--ok:#006300;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--grid:#2c2c2a;--line:#3987e5;--ok:#0ca30c;--bad:#e66767;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--grid:#2c2c2a;--line:#3987e5;--ok:#0ca30c;--bad:#e66767;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 48px}
+header{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:16px;margin:0 0 2px}
+p{margin:0;color:var(--ink2);max-width:70ch}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 12px}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:16px}
+.kpi b{display:block;font-size:26px;line-height:1.15}
+.kpi span{color:var(--ink2);font-size:13px}
+section.card{margin-top:12px}
+svg{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
+.ancho{min-width:720px}
+#nota{font-size:13px}
+text{fill:var(--ink2);font-size:11px}
+.lbl{fill:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.two section{margin-top:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:8px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{color:var(--ink2);font-weight:600}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:6px 10px;font-size:12.5px;box-shadow:0 4px 16px #0003;opacity:0;max-width:260px;z-index:3}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1 data-t="titulo"></h1><p data-t="sub"></p></div><button id="idioma" type="button"></button></header>
+<div class="kpis" id="kpis"></div>
+<p id="nota" data-t="nota"></p>
+<section class="card"><h2 data-t="g1"></h2><p data-t="g1s"></p><div class="scroll"><svg id="lag" class="ancho" viewBox="0 0 1000 300" role="img"></svg></div></section>
+<section class="card"><h2 data-t="g2"></h2><p data-t="g2s"></p><div class="scroll"><svg id="lat" class="ancho" viewBox="0 0 1000 240" role="img"></svg></div></section>
+<div class="two">
+<section class="card"><h2 data-t="ver"></h2><p data-t="vers"></p><div class="scroll"><table id="tver"></table></div></section>
+<section class="card"><h2 data-t="top"></h2><p data-t="tops"></p><svg id="proy" viewBox="0 0 480 330" role="img"></svg></section>
+</div>
+<section class="card"><h2 data-t="fal"></h2><p data-t="fals"></p><div class="scroll"><table id="tfal"></table></div></section>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const R=/*DATOS*/null;
+const T={es:{titulo:"De Wikipedia en vivo a Delta Lake, con fallos provocados",g1:"WAL pendiente de confirmar en Delta",
+g1s:"Lo que PostgreSQL guarda para el consumidor. Sube cuando algo se cae y vuelve a bajar al recuperarse.",
+g2:"Latencia de cada lote",g2s:"Peor caso de cada lote, del commit en PostgreSQL a la capa plata. Segundos, escala logarítmica.",
+ver:"Verificación contra PostgreSQL",vers:"Los contadores del testigo los llevan disparadores de la base, no el CDC.",
+top:"Proyectos con más ediciones",tops:"Los diez primeros de la captura.",nota:"Normal: sin los cambios confirmados desde 30 s antes hasta 60 s después de cada fallo o arranque del consumidor. Con todo incluido: p50 {a} s y p95 {b} s.",fal:"Fallos provocados y cambio de esquema",fals:"Cada línea punteada de las gráficas.",
+btn:"English",min:"min",k:["Cambios replicados","Filas distintas de PostgreSQL","Cambios duplicados","Latencia p50 (normal)","Latencia p95 (normal)","Reenviados y descartados"],
+fil:["Filas en PostgreSQL","Filas en plata","Diferencias plata / PostgreSQL","Diferencias bitácora / PostgreSQL","Claves duplicadas","Altas (bronce / testigo)","Cambios (bronce / testigo)","Borrados (bronce / testigo)","Cambios duplicados en bronce"],
+th:["Comprobación","pagina","proyecto"],tf:["Fallo","Minuto"],ed:"ediciones",cam:"cambios"},
+en:{titulo:"Live Wikipedia to Delta Lake, with injected failures",g1:"WAL not yet confirmed to Delta",
+g1s:"What PostgreSQL keeps for the consumer. It grows while something is down and drains after recovery.",
+g2:"Latency of each batch",g2s:"Worst case of each batch, from the PostgreSQL commit to the silver layer. Seconds, log scale.",
+ver:"Verification against PostgreSQL",vers:"The witness counters are kept by database triggers, not by the CDC code.",
+top:"Projects with most edits",tops:"Top ten of the capture.",nota:"Normal: without changes committed from 30 s before to 60 s after each failure or consumer start. With everything included: p50 {a} s and p95 {b} s.",fal:"Injected failures and schema change",fals:"Each dotted line in the charts.",
+btn:"Español",min:"min",k:["Changes replicated","Rows that differ from PostgreSQL","Duplicated changes","Latency p50 (normal)","Latency p95 (normal)","Resent and discarded"],
+fil:["Rows in PostgreSQL","Rows in silver","Differences silver / PostgreSQL","Differences log / PostgreSQL","Duplicate keys","Inserts (bronze / witness)","Updates (bronze / witness)","Deletes (bronze / witness)","Duplicated changes in bronze"],
+th:["Check","pagina","proyecto"],tf:["Failure","Minute"],ed:"edits",cam:"changes"}};
+let L="en";
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const num=n=>n.toLocaleString(L==="es"?"es-EC":"en-US");
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e}
+const tip=$("#tip");
+function ver(e,lineas){tip.replaceChildren(...lineas.map(x=>{const d=document.createElement("div");d.textContent=x;return d}));
+ tip.style.opacity=1;tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14)+"px";tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-10)+"px"}
+const fuera=()=>tip.style.opacity=0;
+const fallos=R.incidentes.filter(e=>R.nombres[e.evento]);
+const tmax=Math.max(...R.muestras.map(m=>m.t))/60;
+function marco(svg,W,H,m,ticks,fy,fmt){svg.replaceChildren();
+ const X=t=>m.l+(W-m.l-m.r)*t/tmax;
+ for(const v of ticks){const y=fy(v);el(svg,"line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--grid)"});el(svg,"text",{x:m.l-8,y:y+4,"text-anchor":"end"},fmt(v))}
+ const paso=tmax>30?10:tmax>10?5:1;
+ for(let t=0;t<=tmax;t+=paso)el(svg,"text",{x:X(t),y:H-4,"text-anchor":"middle"},t+" "+T[L].min);
+ return X}
+function cursor(svg,W,m,H,X,pts,txt){const g=el(svg,"line",{y1:m.t,y2:H-m.b,stroke:"var(--ink2)","stroke-width":1,opacity:0});
+ const p=el(svg,"circle",{r:5,fill:"var(--line)",stroke:"var(--card)","stroke-width":2,opacity:0});
+ svg.onpointermove=e=>{const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width;
+  let mejor=pts[0];for(const q of pts)if(Math.abs(q.x-x)<Math.abs(mejor.x-x))mejor=q;
+  g.setAttribute("x1",mejor.x);g.setAttribute("x2",mejor.x);g.setAttribute("opacity",.5);
+  p.setAttribute("cx",mejor.x);p.setAttribute("cy",mejor.y);p.setAttribute("opacity",1);
+  const f=fallos.filter(f=>Math.abs(X(f.t/60)-mejor.x)<8).map(f=>R.nombres[f.evento][L==="es"?0:1]);ver(e,[...txt(mejor),...f])};
+ svg.onpointerleave=()=>{fuera();g.setAttribute("opacity",0);p.setAttribute("opacity",0)}}
+function marcas(svg,X,m,H,num_){fallos.forEach((f,i)=>{const x=X(f.t/60);
+ el(svg,"line",{x1:x,x2:x,y1:m.t,y2:H-m.b,stroke:"var(--ink2)","stroke-dasharray":"2 4",opacity:.7});
+ if(num_)el(svg,"text",{x,y:m.t-6,"text-anchor":"middle",class:"lbl"},i+1)})}
+function lag(){const W=1000,H=300,m={l:56,r:14,t:24,b:26},svg=$("#lag"),ms=R.muestras.filter(x=>x.retraso_bytes!=null);
+ const top=Math.max(...ms.map(x=>x.retraso_bytes/1e6))*1.08,Y=v=>H-m.b-(H-m.t-m.b)*v/top;
+ const p=[.1,.2,.5,1,2,5,10,20].find(p=>top/p<=6),ticks=[];for(let v=0;v<=top;v+=p)ticks.push(v);
+ const X=marco(svg,W,H,m,ticks,Y,v=>+v.toFixed(1)+" MB");
+ const pts=ms.map(x=>({x:X(x.t/60),y:Y(x.retraso_bytes/1e6),v:x.retraso_bytes,t:x.t}));
+ const d=pts.map((q,i)=>(i?"L":"M")+q.x.toFixed(1)+" "+q.y.toFixed(1)).join("");
+ el(svg,"path",{d:d+`L${pts.at(-1).x} ${H-m.b}L${pts[0].x} ${H-m.b}Z`,fill:"var(--line)",opacity:.12});
+ marcas(svg,X,m,H,true);el(svg,"path",{d,fill:"none",stroke:"var(--line)","stroke-width":2,"stroke-linejoin":"round"});
+ cursor(svg,W,m,H,X,pts,q=>[(q.v/1e6).toFixed(2)+" MB",(q.t/60).toFixed(1)+" "+T[L].min])}
+function lat(){const W=1000,H=240,m={l:56,r:14,t:14,b:26},svg=$("#lat"),s=R.serie_lotes;
+ const lo=Math.log10(Math.min(...s.map(x=>x[1]),1)),hi=Math.log10(Math.max(...s.map(x=>x[1]))*1.2),Y=v=>H-m.b-(H-m.t-m.b)*(Math.log10(v)-lo)/(hi-lo);
+ const ticks=[1,3,10,30,100,300].filter(v=>Math.log10(v)>=lo&&Math.log10(v)<=hi);
+ const X=marco(svg,W,H,m,ticks,Y,v=>v+" s");marcas(svg,X,m,H,false);
+ const pts=s.map(x=>({x:X(x[0]/60),y:Y(x[1]),v:x[1],n:x[2],t:x[0]}));
+ for(const q of pts)el(svg,"circle",{cx:q.x,cy:q.y,r:2.2,fill:"var(--line)",opacity:.75});
+ cursor(svg,W,m,H,X,pts,q=>[q.v.toFixed(2)+" s",num(q.n)+" "+T[L].cam,(q.t/60).toFixed(1)+" "+T[L].min])}
+function proy(){const svg=$("#proy"),m=110,W=480,h=30;svg.replaceChildren();const mx=R.proyectos[0].ediciones;
+ svg.setAttribute("viewBox",`0 0 ${W} ${R.proyectos.length*h+6}`);
+ R.proyectos.forEach((p,i)=>{const y=i*h+6,w=Math.max(2,(W-m-64)*p.ediciones/mx);
+ el(svg,"text",{x:m-8,y:y+14,"text-anchor":"end",class:"lbl"},p.wiki);
+ el(svg,"path",{d:`M${m} ${y}h${Math.max(0,w-4)}q4 0 4 4v10q0 4-4 4h${-Math.max(0,w-4)}z`,fill:"var(--line)"});
+ el(svg,"text",{x:m+w+6,y:y+14},num(p.ediciones));
+ const z=el(svg,"rect",{x:0,y:y-6,width:W,height:h,fill:"transparent"});
+ z.onpointermove=e=>ver(e,[p.wiki,num(p.ediciones)+" "+T[L].ed]);z.onpointerleave=fuera})}
+function tabla(t,cab,filas){t.replaceChildren();const a=(p,n,x,c)=>{const e=document.createElement(n);e.textContent=x;if(c)e.className=c;p.append(e)};
+ const h=document.createElement("tr");cab.forEach(x=>a(h,"th",x));t.append(h);
+ for(const f of filas){const r=document.createElement("tr");f.forEach(x=>Array.isArray(x)?a(r,"td",x[0],x[1]):a(r,"td",x));t.append(r)}}
+function todo(){const t=T[L],v=R.verificacion,P=v.tablas;document.documentElement.lang=L;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]??"");
+ const d=R.incidentes[0].hora.slice(0,10),nf=fallos.filter(f=>f.evento!=='columna_nueva').length;
+ $('[data-t=sub]').textContent=L==="es"?`${num(v.eventos_en_vivo)} eventos reales de Wikimedia en ${v.minutos} minutos (${d}), PostgreSQL 18, ${nf} fallos provocados y una columna nueva en caliente. Una sola máquina local.`:
+ `${num(v.eventos_en_vivo)} real Wikimedia events in ${v.minutos} minutes (${d}), PostgreSQL 18, ${nf} injected failures and one live schema change. One local machine.`;
+ $("#idioma").textContent=t.btn;
+ const c=R.latencia_s.toda_la_captura;$("#nota").textContent=t.nota.replace("{a}",num(c.p50)).replace("{b}",num(c.p95));
+ const S=k=>P.pagina[k]+P.proyecto[k],n=R.latencia_s.marcha_normal;
+ const ks=[num(S("cambios_en_bronce")),num(S("diferencias_plata_vs_postgres")),num(S("cambios_duplicados_en_bronce")),num(n.p50)+" s",num(n.p95)+" s",num(v.reenviados_y_descartados)];
+ $("#kpis").replaceChildren(...ks.map((x,i)=>{const c=document.createElement("div");c.className="card kpi";const b=document.createElement("b"),s=document.createElement("span");b.textContent=x;s.textContent=t.k[i];c.append(b,s);return c}));
+ const cero=x=>[x===0?"✓ 0":"✗ "+num(x),x===0?"ok":"bad"],par=o=>[(o.bronce===o.testigo?"✓ ":"✗ ")+num(o.bronce)+" / "+num(o.testigo),o.bronce===o.testigo?"ok":"bad"];
+ const f=[p=>num(p.filas_postgres),p=>num(p.filas_plata),p=>cero(p.diferencias_plata_vs_postgres),p=>cero(p.diferencias_reconstruida_vs_postgres),p=>cero(p.claves_duplicadas_en_plata),p=>par(p.por_operacion.I),p=>par(p.por_operacion.U),p=>par(p.por_operacion.D),p=>cero(p.cambios_duplicados_en_bronce)];
+ tabla($("#tver"),t.th,f.map((g,i)=>[t.fil[i],g(P.pagina),g(P.proyecto)]));
+ tabla($("#tfal"),t.tf,fallos.map((e,i)=>[`${i+1}. ${R.nombres[e.evento][L==="es"?0:1]}`,(e.t/60).toFixed(1)]));
+ lag();lat();proy()}
+$("#idioma").onclick=()=>{L=L==="en"?"es":"en";todo()};
+L=(navigator.language||"en").startsWith("es")?"es":"en";todo();
+</script>
+</body>
+</html>
