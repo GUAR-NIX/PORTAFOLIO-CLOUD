@@ -1,0 +1,55 @@
+name: delta-acid-concurrencia
+
+on:
+  push:
+    paths: ["delta-acid-concurrencia/**", ".github/workflows/delta-acid-concurrencia.yml"]
+  pull_request:
+    paths: ["delta-acid-concurrencia/**", ".github/workflows/delta-acid-concurrencia.yml"]
+  workflow_dispatch:
+    inputs:
+      bateria:
+        description: "Además, la batería corta de experimentos"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: delta-acid-concurrencia
+
+jobs:
+  pruebas:
+    name: Verificador + procesos concurrentes que se matan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PGHOST: localhost
+      PGUSER: acid
+      PGPASSWORD: solo-ci
+      PGDATABASE: prueba
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: delta-acid-concurrencia/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Ruff
+        run: ruff check .
+      - name: PostgreSQL desechable (para comparar el sesgo de escritura)
+        run: |
+          docker run -d --name pg -p 5432:5432 -e POSTGRES_USER=acid -e POSTGRES_PASSWORD=solo-ci \
+            -e POSTGRES_DB=prueba postgres:18
+          for i in $(seq 1 60); do
+            if docker exec pg psql -h localhost -U acid -d prueba -c 'select 1' > /dev/null 2>&1; then exit 0; fi
+            sleep 1
+          done
+          docker logs pg; exit 1
+      - name: Pruebas
+        run: pytest -rs
+      - name: Batería corta (manual)
+        if: ${{ inputs.bateria }}
+        run: python scripts/experimentos.py --minutos 0.5 --rapido --rondas 30

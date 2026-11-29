@@ -1,0 +1,11 @@
+{
+  "cpu_logicas": 32,
+  "cpu": "AMD Ryzen 9 9955HX",
+  "ram_gb": 31,
+  "plataforma": "Windows 11",
+  "python": "3.12.10",
+  "deltalake": "1.7.0",
+  "minutos_por_campana": 5,
+  "matar_cada_s": 2,
+  "nota": "Otra carga pesada usaba la CPU a la vez: los tiempos y el rendimiento son orientativos; la corrección no depende de ellos."
+}

@@ -1,0 +1,719 @@
+{
+  "relativo_particionado": {
+    "config": {
+      "nombre": "relativo_particionado",
+      "segundos": 300.0,
+      "escritores": 6,
+      "agregadores": 2,
+      "cuentas": 8,
+      "modo": "relativo",
+      "reintentos": 10,
+      "sin_particiones": false,
+      "matar_cada": 2.0,
+      "lector": true,
+      "compactar": true,
+      "semilla": 1
+    },
+    "segundos": 300.5,
+    "procesos_matados": 144,
+    "banco": {
+      "versiones": 4147,
+      "total_inicial": 8000,
+      "total_final": 8000,
+      "transferencias": {
+        "operaciones": 6635,
+        "ok": 4096,
+        "fallo": 2457,
+        "incierto": 82,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 82
+        },
+        "tasa_de_rechazo": 0.3749,
+        "latencia_ok_s": {
+          "p50": 0.369,
+          "p95": 0.616,
+          "max": 1.031
+        }
+      },
+      "compactaciones": {
+        "operaciones": 126,
+        "ok": 125,
+        "fallo": 0,
+        "incierto": 1,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 1
+        },
+        "tasa_de_rechazo": 0.0,
+        "latencia_ok_s": {
+          "p50": 0.083,
+          "p95": 0.141,
+          "max": 0.184
+        },
+        "commits": 0
+      },
+      "commits_con_reintento": 225,
+      "reintentos_por_commit": {
+        "0": 3922,
+        "1": 210,
+        "2": 14,
+        "3": 1
+      },
+      "versiones_contrastadas_con_delta_rs": 62,
+      "lecturas": {
+        "comprobadas": 2119,
+        "errores": 0,
+        "causas_de_error": {}
+      },
+      "huerfanos": {
+        "archivos": 4934,
+        "bytes": 2447264
+      },
+      "anomalias_por_tipo": {},
+      "anomalias": [],
+      "correcto": true,
+      "confirmadas_por_segundo": 13.63
+    },
+    "conjunto": {
+      "versiones": 2572,
+      "agregados": {
+        "operaciones": 2458,
+        "ok": 2432,
+        "fallo": 0,
+        "incierto": 26,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 26
+        },
+        "tasa_de_rechazo": 0.0,
+        "latencia_ok_s": {
+          "p50": 0.239,
+          "p95": 0.393,
+          "max": 0.765
+        }
+      },
+      "compactaciones": {
+        "operaciones": 119,
+        "ok": 119,
+        "fallo": 0,
+        "incierto": 0,
+        "causas_inciertas": {},
+        "tasa_de_rechazo": 0.0,
+        "latencia_ok_s": {
+          "p50": 0.349,
+          "p95": 0.553,
+          "max": 0.85
+        },
+        "commits": 119
+      },
+      "inciertos_que_si_quedaron": 21,
+      "huerfanos": {
+        "archivos": 2,
+        "bytes": 1122
+      },
+      "anomalias_por_tipo": {},
+      "correcto": true
+    },
+    "correcto": true
+  },
+  "absoluto_particionado": {
+    "config": {
+      "nombre": "absoluto_particionado",
+      "segundos": 300.0,
+      "escritores": 6,
+      "agregadores": 2,
+      "cuentas": 8,
+      "modo": "absoluto",
+      "reintentos": 10,
+      "sin_particiones": false,
+      "matar_cada": 2.0,
+      "lector": true,
+      "compactar": true,
+      "semilla": 1
+    },
+    "segundos": 301.2,
+    "procesos_matados": 145,
+    "banco": {
+      "versiones": 4642,
+      "total_inicial": 8000,
+      "total_final": 8000,
+      "transferencias": {
+        "operaciones": 7091,
+        "ok": 4578,
+        "fallo": 2428,
+        "incierto": 85,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 83,
+          "OSError": 2
+        },
+        "tasa_de_rechazo": 0.3466,
+        "latencia_ok_s": {
+          "p50": 0.333,
+          "p95": 0.65,
+          "max": 0.912
+        }
+      },
+      "compactaciones": {
+        "operaciones": 131,
+        "ok": 128,
+        "fallo": 0,
+        "incierto": 3,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 3
+        },
+        "tasa_de_rechazo": 0.0,
+        "latencia_ok_s": {
+          "p50": 0.063,
+          "p95": 0.101,
+          "max": 0.145
+        },
+        "commits": 0
+      },
+      "commits_con_reintento": 239,
+      "reintentos_por_commit": {
+        "0": 4403,
+        "1": 224,
+        "2": 13,
+        "3": 2
+      },
+      "versiones_contrastadas_con_delta_rs": 62,
+      "lecturas": {
+        "comprobadas": 2301,
+        "errores": 0,
+        "causas_de_error": {}
+      },
+      "huerfanos": {
+        "archivos": 4868,
+        "bytes": 2414528
+      },
+      "anomalias_por_tipo": {},
+      "anomalias": [],
+      "correcto": true,
+      "confirmadas_por_segundo": 15.2
+    },
+    "conjunto": {
+      "versiones": 2851,
+      "agregados": {
+        "operaciones": 2734,
+        "ok": 2708,
+        "fallo": 0,
+        "incierto": 26,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 26
+        },
+        "tasa_de_rechazo": 0.0,
+        "latencia_ok_s": {
+          "p50": 0.207,
+          "p95": 0.403,
+          "max": 0.577
+        }
+      },
+      "compactaciones": {
+        "operaciones": 121,
+        "ok": 120,
+        "fallo": 0,
+        "incierto": 1,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 1
+        },
+        "tasa_de_rechazo": 0.0,
+        "latencia_ok_s": {
+          "p50": 0.35,
+          "p95": 0.556,
+          "max": 0.623
+        },
+        "commits": 121
+      },
+      "inciertos_que_si_quedaron": 22,
+      "huerfanos": {
+        "archivos": 1,
+        "bytes": 566
+      },
+      "anomalias_por_tipo": {},
+      "correcto": true
+    },
+    "correcto": true
+  },
+  "relativo_un_archivo": {
+    "config": {
+      "nombre": "relativo_un_archivo",
+      "segundos": 300.0,
+      "escritores": 6,
+      "agregadores": 2,
+      "cuentas": 8,
+      "modo": "relativo",
+      "reintentos": 10,
+      "sin_particiones": true,
+      "matar_cada": 2.0,
+      "lector": true,
+      "compactar": true,
+      "semilla": 1
+    },
+    "segundos": 301.5,
+    "procesos_matados": 145,
+    "banco": {
+      "versiones": 4358,
+      "total_inicial": 8000,
+      "total_final": 8000,
+      "transferencias": {
+        "operaciones": 11396,
+        "ok": 4302,
+        "fallo": 7003,
+        "incierto": 91,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 83,
+          "OSError": 8
+        },
+        "tasa_de_rechazo": 0.6195,
+        "latencia_ok_s": {
+          "p50": 0.304,
+          "p95": 0.602,
+          "max": 0.784
+        }
+      },
+      "compactaciones": {
+        "operaciones": 131,
+        "ok": 130,
+        "fallo": 0,
+        "incierto": 1,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 1
+        },
+        "tasa_de_rechazo": 0.0,
+        "latencia_ok_s": {
+          "p50": 0.062,
+          "p95": 0.11,
+          "max": 0.143
+        },
+        "commits": 0
+      },
+      "commits_con_reintento": 0,
+      "reintentos_por_commit": {
+        "0": 4358
+      },
+      "versiones_contrastadas_con_delta_rs": 62,
+      "lecturas": {
+        "comprobadas": 2519,
+        "errores": 0,
+        "causas_de_error": {}
+      },
+      "huerfanos": {
+        "archivos": 7015,
+        "bytes": 6143791
+      },
+      "anomalias_por_tipo": {},
+      "anomalias": [],
+      "correcto": true,
+      "confirmadas_por_segundo": 14.27
+    },
+    "conjunto": {
+      "versiones": 2896,
+      "agregados": {
+        "operaciones": 2781,
+        "ok": 2755,
+        "fallo": 0,
+        "incierto": 26,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 26
+        },
+        "tasa_de_rechazo": 0.0,
+        "latencia_ok_s": {
+          "p50": 0.205,
+          "p95": 0.41,
+          "max": 0.588
+        }
+      },
+      "compactaciones": {
+        "operaciones": 121,
+        "ok": 120,
+        "fallo": 0,
+        "incierto": 1,
+        "causas_inciertas": {
+          "proceso terminado sin respuesta": 1
+        },
+        "tasa_de_rechazo": 0.0,
+        "latencia_ok_s": {
+          "p50": 0.351,
+          "p95": 0.546,
+          "max": 0.633
+        },
+        "commits": 121
+      },
+      "inciertos_que_si_quedaron": 20,
+      "huerfanos": {
+        "archivos": 2,
+        "bytes": 1122
+      },
+      "anomalias_por_tipo": {},
+      "correcto": true
+    },
+    "correcto": true
+  },
+  "control_lectura_vieja": {
+    "config": {
+      "nombre": "control_lectura_vieja",
+      "segundos": 60.0,
+      "escritores": 6,
+      "agregadores": 0,
+      "cuentas": 8,
+      "modo": "lectura_vieja",
+      "reintentos": 10,
+      "sin_particiones": false,
+      "matar_cada": 0,
+      "lector": true,
+      "compactar": true,
+      "semilla": 1
+    },
+    "segundos": 61.8,
+    "procesos_matados": 0,
+    "banco": {
+      "versiones": 1617,
+      "total_inicial": 8000,
+      "total_final": 7867,
+      "transferencias": {
+        "operaciones": 2497,
+        "ok": 1617,
+        "fallo": 880,
+        "incierto": 0,
+        "causas_inciertas": {},
+        "tasa_de_rechazo": 0.3524,
+        "latencia_ok_s": {
+          "p50": 0.17,
+          "p95": 0.268,
+          "max": 0.416
+        }
+      },
+      "compactaciones": {
+        "operaciones": 30,
+        "ok": 30,
+        "fallo": 0,
+        "incierto": 0,
+        "causas_inciertas": {},
+        "tasa_de_rechazo": 0.0,
+        "latencia_ok_s": {
+          "p50": 0.046,
+          "p95": 0.072,
+          "max": 0.113
+        },
+        "commits": 0
+      },
+      "commits_con_reintento": 84,
+      "reintentos_por_commit": {
+        "0": 1533,
+        "1": 79,
+        "2": 5
+      },
+      "versiones_contrastadas_con_delta_rs": 64,
+      "lecturas": {
+        "comprobadas": 856,
+        "errores": 0,
+        "causas_de_error": {}
+      },
+      "huerfanos": {
+        "archivos": 1760,
+        "bytes": 872960
+      },
+      "anomalias_por_tipo": {
+        "total_alterado": 880,
+        "actualizacion_perdida": 938
+      },
+      "anomalias": [
+        {
+          "tipo": "total_alterado",
+          "v": 3,
+          "op": "banco.13744.50484e69.1",
+          "diferencia": -10
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 3,
+          "op": "banco.13744.50484e69.1",
+          "cuentas": [
+            7,
+            5
+          ],
+          "esperado": [
+            996,
+            1014
+          ],
+          "visto": [
+            996,
+            1004
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 5,
+          "op": "banco.32716.c0c28d93.1",
+          "diferencia": 16
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 5,
+          "op": "banco.32716.c0c28d93.1",
+          "cuentas": [
+            2,
+            3
+          ],
+          "esperado": [
+            982,
+            1002
+          ],
+          "visto": [
+            992,
+            1008
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 6,
+          "op": "banco.37956.9f3e2606.1",
+          "diferencia": -10
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 6,
+          "op": "banco.37956.9f3e2606.1",
+          "cuentas": [
+            5,
+            4
+          ],
+          "esperado": [
+            1002,
+            1008
+          ],
+          "visto": [
+            998,
+            1002
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 7,
+          "op": "banco.20764.6d5ae761.2",
+          "diferencia": -10
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 7,
+          "op": "banco.20764.6d5ae761.2",
+          "cuentas": [
+            2,
+            3
+          ],
+          "esperado": [
+            987,
+            1013
+          ],
+          "visto": [
+            985,
+            1005
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 8,
+          "op": "banco.13744.50484e69.2",
+          "diferencia": 6
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 8,
+          "op": "banco.13744.50484e69.2",
+          "cuentas": [
+            1,
+            5
+          ],
+          "esperado": [
+            993,
+            1005
+          ],
+          "visto": [
+            993,
+            1011
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 9,
+          "op": "banco.29076.4f63c2b4.2",
+          "diferencia": -7
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 9,
+          "op": "banco.29076.4f63c2b4.2",
+          "cuentas": [
+            3,
+            4
+          ],
+          "esperado": [
+            1001,
+            1006
+          ],
+          "visto": [
+            990,
+            1010
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 10,
+          "op": "banco.37956.9f3e2606.2",
+          "diferencia": -8
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 10,
+          "op": "banco.37956.9f3e2606.2",
+          "cuentas": [
+            4,
+            7
+          ],
+          "esperado": [
+            1000,
+            1006
+          ],
+          "visto": [
+            992,
+            1006
+          ]
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 11,
+          "op": "banco.32716.c0c28d93.2",
+          "cuentas": [
+            2,
+            5
+          ],
+          "esperado": [
+            978,
+            1018
+          ],
+          "visto": [
+            985,
+            1011
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 13,
+          "op": "banco.20764.6d5ae761.4",
+          "diferencia": 2
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 13,
+          "op": "banco.20764.6d5ae761.4",
+          "cuentas": [
+            2,
+            5
+          ],
+          "esperado": [
+            978,
+            1016
+          ],
+          "visto": [
+            978,
+            1018
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 14,
+          "op": "banco.32716.c0c28d93.3",
+          "diferencia": -2
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 14,
+          "op": "banco.32716.c0c28d93.3",
+          "cuentas": [
+            6,
+            4
+          ],
+          "esperado": [
+            1004,
+            994
+          ],
+          "visto": [
+            1002,
+            994
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 16,
+          "op": "banco.37956.9f3e2606.4",
+          "diferencia": 7
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 16,
+          "op": "banco.37956.9f3e2606.4",
+          "cuentas": [
+            2,
+            0
+          ],
+          "esperado": [
+            971,
+            1003
+          ],
+          "visto": [
+            978,
+            1003
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 17,
+          "op": "banco.13744.50484e69.4",
+          "diferencia": 9
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 17,
+          "op": "banco.13744.50484e69.4",
+          "cuentas": [
+            2,
+            1
+          ],
+          "esperado": [
+            968,
+            1001
+          ],
+          "visto": [
+            975,
+            1003
+          ]
+        },
+        {
+          "tipo": "total_alterado",
+          "v": 18,
+          "op": "banco.29076.4f63c2b4.5",
+          "diferencia": -12
+        },
+        {
+          "tipo": "actualizacion_perdida",
+          "v": 18,
+          "op": "banco.29076.4f63c2b4.5",
+          "cuentas": [
+            1,
+            3
+          ],
+          "esperado": [
+            994,
+            999
+          ],
+          "visto": [
+            982,
+            999
+          ]
+        }
+      ],
+      "correcto": false,
+      "confirmadas_por_segundo": 26.15
+    },
+    "conjunto": null,
+    "correcto": false
+  }
+}

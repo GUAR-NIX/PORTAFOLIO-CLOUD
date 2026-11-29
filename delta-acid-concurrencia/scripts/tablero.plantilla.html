@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta ACID under fire</title>
+<style>
+:root{--bg:#f9f9f7;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--grid:#e1e0d9;--s1:#2a78d6;--s2:#eb6834;--ok:#006300;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--grid:#2c2c2a;--s1:#3987e5;--s2:#d95926;--ok:#0ca30c;--bad:#e66767;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--grid:#2c2c2a;--s1:#3987e5;--s2:#d95926;--ok:#0ca30c;--bad:#e66767;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 48px}
+header{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:16px;margin:0 0 2px}
+p{margin:0;color:var(--ink2);max-width:72ch}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 4px}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:16px}
+.kpi b{display:block;font-size:26px;line-height:1.15}
+.kpi span{color:var(--ink2);font-size:13px}
+section.card{margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+svg{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
+text{fill:var(--ink2);font-size:12px}
+.lbl{fill:var(--ink)}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--ink2)}
+.leyenda i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:8px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{color:var(--ink2);font-weight:600}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:6px 10px;font-size:12.5px;box-shadow:0 4px 16px #0003;opacity:0;z-index:3}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1 data-t="titulo"></h1><p id="sub"></p></div><button id="idioma" type="button"></button></header>
+<div class="kpis" id="kpis"></div>
+<section class="card"><h2 data-t="camp"></h2><p data-t="camps"></p><div class="scroll"><table id="tcamp"></table></div></section>
+<div class="two">
+<section class="card"><h2 data-t="g1"></h2><p data-t="g1s"></p><svg id="g1" viewBox="0 0 460 260" role="img"></svg><div class="leyenda" id="ley1"></div></section>
+<section class="card"><h2 data-t="g2"></h2><p data-t="g2s"></p><svg id="g2" viewBox="0 0 460 260" role="img"></svg><div class="leyenda" id="ley2"></div></section>
+</div>
+<div class="two">
+<section class="card"><h2 data-t="ses"></h2><p data-t="sess"></p><svg id="gses" viewBox="0 0 460 190" role="img"></svg></section>
+<section class="card"><h2 data-t="ctl"></h2><p data-t="ctls"></p><div class="scroll"><table id="tctl"></table></div></section>
+</div>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const R=/*DATOS*/null;
+const T={es:{titulo:"ACID de Delta Lake bajo fuego",btn:"English",
+sub:e=>`Escritores concurrentes, compactación en paralelo, lectores y procesos que se matan al azar. Cada versión de la tabla se comparó con la historia de operaciones. delta-rs ${e.deltalake}, ${e.cpu_logicas} núcleos lógicos, un solo equipo local.`,
+k:["Versiones verificadas una a una","Transacciones confirmadas","Procesos matados","Anomalías en las campañas","Anomalías halladas en el control"],
+camp:"Campañas con fallos",camps:"Las tres primeras deben dar cero anomalías; el control (leer y sobrescribir sin conflicto) debe dar muchas.",
+th:["Campaña","Confirmadas","Rechazadas","Inciertas","Versiones","Matados","Latencia p50","Anomalías"],
+nom:{relativo_particionado:"Relativa, 8 particiones",absoluto_particionado:"Leer y escribir el valor final, 8 particiones",relativo_un_archivo:"Relativa, un solo archivo",control_lectura_vieja:"Control: sobrescribir con una lectura vieja"},
+g1:"Rendimiento",g1s:"Transferencias confirmadas por segundo, sin fallos provocados.",g2:"Rechazos por conflicto",g2s:"Parte de los intentos que Delta rechazó tras agotar los reintentos.",
+part:"8 particiones",unico:"Un solo archivo",esc:"escritores",ps:"/s",
+ses:"Sesgo de escritura",sess:"Rondas en que dos retiros simultáneos dejaron la suma de dos cuentas en negativo.",
+v:{delta:"Delta",delta_materializado:"Delta, conflicto materializado",pg_repeatable_read:"PostgreSQL REPEATABLE READ",pg_serializable:"PostgreSQL SERIALIZABLE"},de:"de",
+ctl:"Lo que encontró el control positivo",ctls:"Prueba de que el verificador sí detecta errores reales.",tc:["Anomalía","Casos"],
+an:{actualizacion_perdida:"Actualización perdida",total_alterado:"Total del banco alterado"}},
+en:{titulo:"Delta Lake ACID under fire",btn:"Español",
+sub:e=>`Concurrent writers, compaction in parallel, readers and processes killed at random. Every table version was compared with the operation history. delta-rs ${e.deltalake}, ${e.cpu_logicas} logical cores, one local machine.`,
+k:["Versions verified one by one","Committed transactions","Processes killed","Anomalies in the campaigns","Anomalies found in the control"],
+camp:"Campaigns with failures",camps:"The first three must show zero anomalies; the control (read, then overwrite without a conflict check) must show many.",
+th:["Campaign","Committed","Rejected","Uncertain","Versions","Killed","Latency p50","Anomalies"],
+nom:{relativo_particionado:"Relative, 8 partitions",absoluto_particionado:"Read and write the final value, 8 partitions",relativo_un_archivo:"Relative, single file",control_lectura_vieja:"Control: overwrite from a stale read"},
+g1:"Throughput",g1s:"Committed transfers per second, no injected failures.",g2:"Rejections by conflict",g2s:"Share of attempts Delta rejected after exhausting its retries.",
+part:"8 partitions",unico:"Single file",esc:"writers",ps:"/s",
+ses:"Write skew",sess:"Rounds where two simultaneous withdrawals left the sum of two accounts negative.",
+v:{delta:"Delta",delta_materializado:"Delta, conflict materialized",pg_repeatable_read:"PostgreSQL REPEATABLE READ",pg_serializable:"PostgreSQL SERIALIZABLE"},de:"of",
+ctl:"What the positive control found",ctls:"Proof that the checker does catch real errors.",tc:["Anomaly","Cases"],
+an:{actualizacion_perdida:"Lost update",total_alterado:"Bank total altered"}}};
+let L="en";const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const num=n=>n.toLocaleString(L==="es"?"es-EC":"en-US");
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e}
+const tip=$("#tip");function ver(e,l){tip.replaceChildren(...l.map(x=>{const d=document.createElement("div");d.textContent=x;return d}));tip.style.opacity=1;
+ tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14)+"px";tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-10)+"px"}
+const fuera=()=>tip.style.opacity=0;
+function tabla(t,cab,filas){t.replaceChildren();const a=(p,n,x)=>{const e=document.createElement(n);if(Array.isArray(x)){e.textContent=x[0];e.className=x[1]}else e.textContent=x;p.append(e)};
+ const h=document.createElement("tr");cab.forEach(x=>a(h,"th",x));t.append(h);for(const f of filas){const r=document.createElement("tr");f.forEach(x=>a(r,"td",x));t.append(r)}}
+function lineas(svg,ley,clave,fmt,top){const W=460,H=260,m={l:46,r:44,t:10,b:30};svg.replaceChildren();const t=T[L];
+ const ns=[...new Set(R.contencion.map(r=>r.escritores))].sort((a,b)=>a-b),X=n=>m.l+(W-m.l-m.r)*Math.log2(n)/Math.log2(ns.at(-1));
+ const mx=top??Math.max(...R.contencion.map(r=>r[clave]))*1.1,Y=v=>H-m.b-(H-m.t-m.b)*v/mx;
+ for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);el(svg,"line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"var(--grid)"});el(svg,"text",{x:m.l-6,y:y+4,"text-anchor":"end"},fmt(v))}
+ ns.forEach(n=>el(svg,"text",{x:X(n),y:H-8,"text-anchor":"middle"},n));
+ const series=[[true,"var(--s1)",t.part],[false,"var(--s2)",t.unico]];
+ for(const [p,c,nombre] of series){const pts=R.contencion.filter(r=>r.particionado===p).sort((a,b)=>a.escritores-b.escritores);
+  el(svg,"path",{d:pts.map((r,i)=>(i?"L":"M")+X(r.escritores)+" "+Y(r[clave])).join(""),fill:"none",stroke:c,"stroke-width":2,"stroke-linejoin":"round"});
+  for(const r of pts){el(svg,"circle",{cx:X(r.escritores),cy:Y(r[clave]),r:4.5,fill:c,stroke:"var(--card)","stroke-width":2});
+   const z=el(svg,"circle",{cx:X(r.escritores),cy:Y(r[clave]),r:14,fill:"transparent"});
+   z.onpointermove=e=>ver(e,[nombre,r.escritores+" "+t.esc,fmt(r[clave])]);z.onpointerleave=fuera}
+  const u=pts.at(-1);el(svg,"text",{x:X(u.escritores)+8,y:Y(u[clave])+4,class:"lbl"},fmt(u[clave]))}
+ ley.replaceChildren(...series.map(([,c,n])=>{const s=document.createElement("span"),i=document.createElement("i");i.style.background=c;s.append(i,n);return s}))}
+function sesgo(){const svg=$("#gses"),t=T[L],W=460,m=190,h=40;svg.replaceChildren();svg.setAttribute("viewBox",`0 0 ${W} ${R.sesgo.length*h+4}`);
+ R.sesgo.forEach((s,i)=>{const y=i*h+4,w=(W-m-70)*s.regla_rota/s.rondas;
+ el(svg,"text",{x:0,y:y+15,class:"lbl"},t.v[s.variante]);
+ el(svg,"rect",{x:m,y,width:W-m-70,height:20,rx:4,fill:"var(--grid)",opacity:.6});
+ if(w>0)el(svg,"rect",{x:m,y,width:w,height:20,rx:4,fill:"var(--s1)"});
+ el(svg,"text",{x:W-64,y:y+15},`${num(s.regla_rota)} ${t.de} ${num(s.rondas)}`);
+ const z=el(svg,"rect",{x:0,y:y-6,width:W,height:h,fill:"transparent"});
+ z.onpointermove=e=>ver(e,[t.v[s.variante],`${num(s.regla_rota)} ${t.de} ${num(s.rondas)}`]);z.onpointerleave=fuera})}
+function todo(){const t=T[L],C=R.campanas;document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ $("#sub").textContent=t.sub(R.entorno);$("#idioma").textContent=t.btn;
+ const reales=Object.entries(C).filter(([n])=>!n.startsWith("control")).map(([,c])=>c),ctl=C.control_lectura_vieja;
+ const suma=f=>reales.reduce((a,c)=>a+f(c),0),nan=c=>Object.values(c.banco.anomalias_por_tipo).reduce((a,b)=>a+b,0)+(c.conjunto?Object.values(c.conjunto.anomalias_por_tipo).reduce((a,b)=>a+b,0):0);
+ const ks=[num(suma(c=>c.banco.versiones+(c.conjunto?c.conjunto.versiones:0))),num(suma(c=>c.banco.transferencias.ok+(c.conjunto?c.conjunto.agregados.ok:0))),num(suma(c=>c.procesos_matados)),num(suma(nan)),num(nan(ctl))];
+ $("#kpis").replaceChildren(...ks.map((x,i)=>{const c=document.createElement("div");c.className="card kpi";const b=document.createElement("b"),s=document.createElement("span");b.textContent=x;s.textContent=t.k[i];c.append(b,s);return c}));
+ tabla($("#tcamp"),t.th,Object.entries(C).map(([n,c])=>{const tr=c.banco.transferencias,a=nan(c),esperado=n.startsWith("control")?a>0:a===0;
+  return [t.nom[n],num(tr.ok),num(tr.fallo),num(tr.incierto),num(c.banco.versiones),num(c.procesos_matados),tr.latencia_ok_s?num(Math.round(tr.latencia_ok_s.p50*1000))+" ms":"–",[(esperado?"✓ ":"✗ ")+num(a),esperado?"ok":"bad"]]}));
+ lineas($("#g1"),$("#ley1"),"confirmadas_por_segundo",v=>num(Math.round(v))+t.ps);
+ lineas($("#g2"),$("#ley2"),"tasa_de_rechazo",v=>Math.round(v*100)+" %",1);
+ sesgo();
+ tabla($("#tctl"),t.tc,Object.entries(ctl.banco.anomalias_por_tipo).map(([k,v])=>[t.an[k]??k,num(v)]))}
+$("#idioma").onclick=()=>{L=L==="en"?"es":"en";todo()};L=(navigator.language||"en").startsWith("es")?"es":"en";todo();
+</script>
+</body>
+</html>
