@@ -1,0 +1,43 @@
+name: almacen-bitemporal
+
+on:
+  push:
+    paths: ["almacen-bitemporal/**", ".github/workflows/almacen-bitemporal.yml"]
+  pull_request:
+    paths: ["almacen-bitemporal/**", ".github/workflows/almacen-bitemporal.yml"]
+  workflow_dispatch:
+    inputs:
+      bateria:
+        description: "Además, la batería corta de experimentos"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: almacen-bitemporal
+
+jobs:
+  pruebas:
+    name: Propiedades (Hypothesis) + point-in-time
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HYPOTHESIS_PROFILE: ci
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: almacen-bitemporal/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Ruff
+        run: ruff check .
+      - name: Pruebas
+        run: pytest -rs
+      - name: Batería corta (manual)
+        if: ${{ inputs.bateria }}
+        run: python scripts/experimentos.py --rapido
