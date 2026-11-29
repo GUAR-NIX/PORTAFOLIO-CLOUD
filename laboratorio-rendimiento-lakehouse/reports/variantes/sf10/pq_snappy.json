@@ -1,0 +1,61 @@
+{
+  "variante": {
+    "nombre": "pq_snappy",
+    "formato": "parquet",
+    "descripcion": "Igual que pq_base pero comprimido con snappy",
+    "cambia": "compresión",
+    "compresion": "snappy",
+    "filas_grupo": 122880,
+    "bytes_archivo": 268435456,
+    "orden": {},
+    "particion": {},
+    "zorder": {}
+  },
+  "sf": 10.0,
+  "segundos_escritura": 17.5,
+  "extra": {},
+  "tablas": {
+    "customer": {
+      "archivos": 1,
+      "bytes": 123797285,
+      "grupos_filas": 13
+    },
+    "lineitem": {
+      "archivos": 9,
+      "bytes": 2214820693,
+      "grupos_filas": 495
+    },
+    "nation": {
+      "archivos": 1,
+      "bytes": 2446,
+      "grupos_filas": 1
+    },
+    "orders": {
+      "archivos": 3,
+      "bytes": 584326875,
+      "grupos_filas": 124
+    },
+    "part": {
+      "archivos": 1,
+      "bytes": 63637486,
+      "grupos_filas": 18
+    },
+    "partsupp": {
+      "archivos": 2,
+      "bytes": 440045705,
+      "grupos_filas": 66
+    },
+    "region": {
+      "archivos": 1,
+      "bytes": 1068,
+      "grupos_filas": 1
+    },
+    "supplier": {
+      "archivos": 1,
+      "bytes": 7908551,
+      "grupos_filas": 1
+    }
+  },
+  "bytes_total": 3434540109,
+  "archivos_total": 19
+}

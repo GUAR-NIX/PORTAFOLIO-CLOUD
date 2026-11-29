@@ -1,0 +1,61 @@
+{
+  "variante": {
+    "nombre": "pq_grupos_1m",
+    "formato": "parquet",
+    "descripcion": "Grupos de filas de 1.048.576 filas",
+    "cambia": "tamaño de grupo de filas",
+    "compresion": "zstd",
+    "filas_grupo": 1048576,
+    "bytes_archivo": 268435456,
+    "orden": {},
+    "particion": {},
+    "zorder": {}
+  },
+  "sf": 10.0,
+  "segundos_escritura": 32.1,
+  "extra": {},
+  "tablas": {
+    "customer": {
+      "archivos": 1,
+      "bytes": 79684928,
+      "grupos_filas": 2
+    },
+    "lineitem": {
+      "archivos": 6,
+      "bytes": 1529688708,
+      "grupos_filas": 64
+    },
+    "nation": {
+      "archivos": 1,
+      "bytes": 2022,
+      "grupos_filas": 1
+    },
+    "orders": {
+      "archivos": 2,
+      "bytes": 379224107,
+      "grupos_filas": 16
+    },
+    "part": {
+      "archivos": 1,
+      "bytes": 40971223,
+      "grupos_filas": 3
+    },
+    "partsupp": {
+      "archivos": 1,
+      "bytes": 287792457,
+      "grupos_filas": 9
+    },
+    "region": {
+      "archivos": 1,
+      "bytes": 1009,
+      "grupos_filas": 1
+    },
+    "supplier": {
+      "archivos": 1,
+      "bytes": 5110155,
+      "grupos_filas": 1
+    }
+  },
+  "bytes_total": 2322474609,
+  "archivos_total": 14
+}
