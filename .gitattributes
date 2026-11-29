@@ -4,3 +4,6 @@ kubernetes-api-clima/reports/carga_local.html linguist-generated=true
 cdc-wikipedia-delta/reports/tablero.html linguist-generated=true
 delta-acid-concurrencia/reports/tablero.html linguist-generated=true
 almacen-bitemporal/reports/tablero.html linguist-generated=true
+# Laboratorio lakehouse: tablero y mediciones generados por los scripts
+laboratorio-rendimiento-lakehouse/reports/tablero.html linguist-generated=true
+laboratorio-rendimiento-lakehouse/reports/mediciones/** linguist-generated=true

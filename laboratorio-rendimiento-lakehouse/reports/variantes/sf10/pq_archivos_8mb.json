@@ -1,0 +1,61 @@
+{
+  "variante": {
+    "nombre": "pq_archivos_8mb",
+    "formato": "parquet",
+    "descripcion": "Archivos de ~8 MB (muchos archivos pequeños)",
+    "cambia": "tamaño de archivo",
+    "compresion": "zstd",
+    "filas_grupo": 122880,
+    "bytes_archivo": 8388608,
+    "orden": {},
+    "particion": {},
+    "zorder": {}
+  },
+  "sf": 10.0,
+  "segundos_escritura": 36.5,
+  "extra": {},
+  "tablas": {
+    "customer": {
+      "archivos": 7,
+      "bytes": 79838036,
+      "grupos_filas": 13
+    },
+    "lineitem": {
+      "archivos": 163,
+      "bytes": 1560626929,
+      "grupos_filas": 495
+    },
+    "nation": {
+      "archivos": 1,
+      "bytes": 2022,
+      "grupos_filas": 1
+    },
+    "orders": {
+      "archivos": 42,
+      "bytes": 384822543,
+      "grupos_filas": 124
+    },
+    "part": {
+      "archivos": 5,
+      "bytes": 41101567,
+      "grupos_filas": 18
+    },
+    "partsupp": {
+      "archivos": 33,
+      "bytes": 281893926,
+      "grupos_filas": 66
+    },
+    "region": {
+      "archivos": 1,
+      "bytes": 1009,
+      "grupos_filas": 1
+    },
+    "supplier": {
+      "archivos": 1,
+      "bytes": 5110155,
+      "grupos_filas": 1
+    }
+  },
+  "bytes_total": 2353396187,
+  "archivos_total": 253
+}

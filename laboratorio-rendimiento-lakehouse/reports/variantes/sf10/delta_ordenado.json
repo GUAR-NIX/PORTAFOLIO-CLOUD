@@ -1,0 +1,78 @@
+{
+  "variante": {
+    "nombre": "delta_ordenado",
+    "formato": "delta",
+    "descripcion": "Delta con lineitem ordenado por l_shipdate y orders por o_orderdate",
+    "cambia": "ordenación (frente a delta_base)",
+    "compresion": "zstd",
+    "filas_grupo": 122880,
+    "bytes_archivo": 268435456,
+    "orden": {
+      "lineitem": [
+        "l_shipdate"
+      ],
+      "orders": [
+        "o_orderdate"
+      ]
+    },
+    "particion": {},
+    "zorder": {}
+  },
+  "sf": 10.0,
+  "segundos_escritura": 114.6,
+  "extra": {},
+  "tablas": {
+    "customer": {
+      "archivos": 1,
+      "bytes": 89475515,
+      "grupos_filas": 13
+    },
+    "lineitem": {
+      "archivos": 8,
+      "bytes": 1952613710,
+      "grupos_filas": 491
+    },
+    "nation": {
+      "archivos": 1,
+      "bytes": 2667,
+      "grupos_filas": 1
+    },
+    "orders": {
+      "archivos": 2,
+      "bytes": 488542623,
+      "grupos_filas": 123
+    },
+    "part": {
+      "archivos": 1,
+      "bytes": 47599430,
+      "grupos_filas": 17
+    },
+    "partsupp": {
+      "archivos": 2,
+      "bytes": 314952408,
+      "grupos_filas": 66
+    },
+    "region": {
+      "archivos": 1,
+      "bytes": 1532,
+      "grupos_filas": 1
+    },
+    "supplier": {
+      "archivos": 1,
+      "bytes": 5802521,
+      "grupos_filas": 1
+    }
+  },
+  "bytes_total": 2898990406,
+  "archivos_total": 17,
+  "versiones_delta": {
+    "customer": 0,
+    "lineitem": 0,
+    "nation": 0,
+    "orders": 0,
+    "part": 0,
+    "partsupp": 0,
+    "region": 0,
+    "supplier": 0
+  }
+}
