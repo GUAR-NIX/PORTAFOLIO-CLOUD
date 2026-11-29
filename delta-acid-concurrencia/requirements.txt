@@ -1,0 +1,5 @@
+# Versiones con las que se midió (Python 3.12)
+deltalake==1.7.0
+pyarrow==26.0.1
+psycopg2-binary==2.9.13
+matplotlib==3.11.2

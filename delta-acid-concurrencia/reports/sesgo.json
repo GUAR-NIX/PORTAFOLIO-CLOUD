@@ -1,0 +1,42 @@
+[
+  {
+    "rondas": 200,
+    "regla_rota": 199,
+    "ok": 399,
+    "rechazo": 0,
+    "incierto": 1,
+    "sin_retiro": 0,
+    "segundos": 49.5,
+    "variante": "delta"
+  },
+  {
+    "rondas": 200,
+    "regla_rota": 0,
+    "ok": 200,
+    "rechazo": 199,
+    "incierto": 1,
+    "sin_retiro": 0,
+    "segundos": 38.3,
+    "variante": "delta_materializado"
+  },
+  {
+    "rondas": 200,
+    "regla_rota": 200,
+    "ok": 400,
+    "rechazo": 0,
+    "incierto": 0,
+    "sin_retiro": 0,
+    "segundos": 1.8,
+    "variante": "pg_repeatable_read"
+  },
+  {
+    "rondas": 200,
+    "regla_rota": 0,
+    "ok": 200,
+    "rechazo": 200,
+    "incierto": 0,
+    "sin_retiro": 0,
+    "segundos": 1.9,
+    "variante": "pg_serializable"
+  }
+]
