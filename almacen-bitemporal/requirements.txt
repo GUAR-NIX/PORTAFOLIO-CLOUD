@@ -1,0 +1,6 @@
+# Versiones con las que se midió (Python 3.12)
+duckdb==2.0.1
+pyarrow==26.0.1
+numpy==2.5.5
+scikit-learn==1.9.1
+matplotlib==3.11.2

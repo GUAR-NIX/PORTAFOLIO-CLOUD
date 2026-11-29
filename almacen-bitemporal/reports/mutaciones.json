@@ -1,0 +1,72 @@
+{
+  "control_sin_fallos": true,
+  "roturas": 8,
+  "detectadas": 8,
+  "detalle": [
+    {
+      "rotura": "(sin cambios: control)",
+      "propiedades_que_fallan": []
+    },
+    {
+      "rotura": "un duplicado tardío cuenta con su última llegada",
+      "propiedades_que_fallan": [
+        "test_incremental_igual_a_la_referencia_en_cualquier_orden",
+        "test_lo_que_se_sabia_en_cada_instante"
+      ]
+    },
+    {
+      "rotura": "en un empate de llegada gana el id menor",
+      "propiedades_que_fallan": [
+        "test_incremental_igual_a_la_referencia_en_cualquier_orden",
+        "test_lo_que_se_sabia_en_cada_instante"
+      ]
+    },
+    {
+      "rotura": "gana el evento más antiguo",
+      "propiedades_que_fallan": [
+        "test_incremental_igual_a_la_referencia_en_cualquier_orden",
+        "test_lo_que_se_sabia_en_cada_instante"
+      ]
+    },
+    {
+      "rotura": "las anulaciones se ignoran",
+      "propiedades_que_fallan": [
+        "test_incremental_igual_a_la_referencia_en_cualquier_orden",
+        "test_lo_que_se_sabia_en_cada_instante"
+      ]
+    },
+    {
+      "rotura": "un tramo que reaparece se junta con el anterior",
+      "propiedades_que_fallan": [
+        "test_incremental_igual_a_la_referencia_en_cualquier_orden",
+        "test_intervalos_bien_formados_y_sin_solapes",
+        "test_lo_que_se_sabia_en_cada_instante"
+      ]
+    },
+    {
+      "rotura": "se ve un evento antes de que llegue",
+      "propiedades_que_fallan": [
+        "test_incremental_igual_a_la_referencia_en_cualquier_orden",
+        "test_lo_que_se_sabia_en_cada_instante"
+      ]
+    },
+    {
+      "rotura": "un lote no borra la historia vieja de sus claves",
+      "propiedades_que_fallan": [
+        "test_incremental_igual_a_la_referencia_en_cualquier_orden",
+        "test_intervalos_bien_formados_y_sin_solapes",
+        "test_lo_que_se_sabia_en_cada_instante",
+        "test_reconstruir_desde_cero_da_lo_mismo"
+      ]
+    },
+    {
+      "rotura": "el lote recalcula solo con sus propios eventos",
+      "propiedades_que_fallan": [
+        "test_incremental_igual_a_la_referencia_en_cualquier_orden",
+        "test_lo_que_se_sabia_en_cada_instante",
+        "test_reconstruir_desde_cero_da_lo_mismo",
+        "test_repetir_un_lote_no_cambia_nada"
+      ]
+    }
+  ]
+}

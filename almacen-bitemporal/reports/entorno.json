@@ -1,0 +1,9 @@
+{
+  "cpu_logicas": 32,
+  "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "sistema": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "duckdb": "2.0.1",
+  "scikit_learn": "1.9.1",
+  "minutos": 5.0
+}

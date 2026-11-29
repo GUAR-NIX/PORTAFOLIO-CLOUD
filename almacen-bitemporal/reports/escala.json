@@ -1,0 +1,59 @@
+[
+  {
+    "clientes": 10000,
+    "eventos": 208440,
+    "filas_historia": 349765,
+    "segundos_carga_historica": 1.93,
+    "lotes_medidos": 30,
+    "claves_por_lote_mediana": 439.5,
+    "segundos_por_lote": {
+      "p50": 0.157,
+      "p95": 0.268,
+      "max": 0.31
+    },
+    "segundos_reconstruccion_completa": {
+      "mediana": 1.28,
+      "min": 1.17,
+      "max": 1.38
+    },
+    "diferencias_incremental_vs_completo": 0
+  },
+  {
+    "clientes": 50000,
+    "eventos": 1051865,
+    "filas_historia": 1767932,
+    "segundos_carga_historica": 5.5,
+    "lotes_medidos": 30,
+    "claves_por_lote_mediana": 2276.5,
+    "segundos_por_lote": {
+      "p50": 0.261,
+      "p95": 0.559,
+      "max": 0.723
+    },
+    "segundos_reconstruccion_completa": {
+      "mediana": 4.96,
+      "min": 4.95,
+      "max": 7.16
+    },
+    "diferencias_incremental_vs_completo": 0
+  },
+  {
+    "clientes": 200000,
+    "eventos": 4201495,
+    "filas_historia": 7058330,
+    "segundos_carga_historica": 16.99,
+    "lotes_medidos": 30,
+    "claves_por_lote_mediana": 9048.0,
+    "segundos_por_lote": {
+      "p50": 0.663,
+      "p95": 0.925,
+      "max": 1.167
+    },
+    "segundos_reconstruccion_completa": {
+      "mediana": 18.55,
+      "min": 17.46,
+      "max": 20.21
+    },
+    "diferencias_incremental_vs_completo": 0
+  }
+]
