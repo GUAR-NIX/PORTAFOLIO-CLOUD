@@ -1,0 +1,43 @@
+name: laboratorio-rendimiento-lakehouse
+
+on:
+  push:
+    paths: ["laboratorio-rendimiento-lakehouse/**", ".github/workflows/laboratorio-rendimiento-lakehouse.yml"]
+  pull_request:
+    paths: ["laboratorio-rendimiento-lakehouse/**", ".github/workflows/laboratorio-rendimiento-lakehouse.yml"]
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: laboratorio-rendimiento-lakehouse
+
+jobs:
+  pruebas:
+    name: Ruff + pytest (TPC-H SF 0.01, DuckDB 2.0.1, DataFusion 55, delta-rs 1.7.0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: laboratorio-rendimiento-lakehouse/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Ruff
+        run: ruff check src tests
+      - name: Pytest (genera SF 0.01, escribe variantes Parquet y Delta y las consulta con los dos motores)
+        run: pytest -q -rs
+      - name: El resumen publicado se puede reconstruir desde las mediciones versionadas
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m lab_lakehouse.resumen --sf 10 --salida /tmp/resultados.json
+          python - <<'EOF'
+          import json
+          a = json.load(open("/tmp/resultados.json", encoding="utf-8"))
+          b = json.load(open("reports/resultados.json", encoding="utf-8"))
+          for k in ("efectos", "deriva", "consultas_comparadas", "discrepancias"):
+              assert a[k] == b[k], k
+          print("reports/resultados.json coincide con reports/mediciones/sf10/")
+          EOF

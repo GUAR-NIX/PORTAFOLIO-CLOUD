@@ -1,0 +1,61 @@
+{
+  "variante": {
+    "nombre": "pq_grupos_16k",
+    "formato": "parquet",
+    "descripcion": "Grupos de filas de 16.384 filas",
+    "cambia": "tamaño de grupo de filas",
+    "compresion": "zstd",
+    "filas_grupo": 16384,
+    "bytes_archivo": 268435456,
+    "orden": {},
+    "particion": {},
+    "zorder": {}
+  },
+  "sf": 10.0,
+  "segundos_escritura": 57.2,
+  "extra": {},
+  "tablas": {
+    "customer": {
+      "archivos": 1,
+      "bytes": 80549246,
+      "grupos_filas": 98
+    },
+    "lineitem": {
+      "archivos": 6,
+      "bytes": 1655407546,
+      "grupos_filas": 3664
+    },
+    "nation": {
+      "archivos": 1,
+      "bytes": 2022,
+      "grupos_filas": 1
+    },
+    "orders": {
+      "archivos": 2,
+      "bytes": 403494115,
+      "grupos_filas": 922
+    },
+    "part": {
+      "archivos": 1,
+      "bytes": 41908013,
+      "grupos_filas": 126
+    },
+    "partsupp": {
+      "archivos": 2,
+      "bytes": 285227432,
+      "grupos_filas": 490
+    },
+    "region": {
+      "archivos": 1,
+      "bytes": 1009,
+      "grupos_filas": 1
+    },
+    "supplier": {
+      "archivos": 1,
+      "bytes": 5136555,
+      "grupos_filas": 7
+    }
+  },
+  "bytes_total": 2471725938,
+  "archivos_total": 15
+}

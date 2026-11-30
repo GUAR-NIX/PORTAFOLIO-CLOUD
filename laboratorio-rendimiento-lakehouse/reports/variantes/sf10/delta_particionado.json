@@ -1,0 +1,73 @@
+{
+  "variante": {
+    "nombre": "delta_particionado",
+    "formato": "delta",
+    "descripcion": "Delta con lineitem particionado por l_shipmode",
+    "cambia": "particionado (frente a delta_base)",
+    "compresion": "zstd",
+    "filas_grupo": 122880,
+    "bytes_archivo": 268435456,
+    "orden": {},
+    "particion": {
+      "lineitem": "l_shipmode"
+    },
+    "zorder": {}
+  },
+  "sf": 10.0,
+  "segundos_escritura": 47.3,
+  "extra": {},
+  "tablas": {
+    "customer": {
+      "archivos": 1,
+      "bytes": 89475515,
+      "grupos_filas": 13
+    },
+    "lineitem": {
+      "archivos": 14,
+      "bytes": 1994872085,
+      "grupos_filas": 497
+    },
+    "nation": {
+      "archivos": 1,
+      "bytes": 2667,
+      "grupos_filas": 1
+    },
+    "orders": {
+      "archivos": 2,
+      "bytes": 476675788,
+      "grupos_filas": 123
+    },
+    "part": {
+      "archivos": 1,
+      "bytes": 47599430,
+      "grupos_filas": 17
+    },
+    "partsupp": {
+      "archivos": 2,
+      "bytes": 315028403,
+      "grupos_filas": 66
+    },
+    "region": {
+      "archivos": 1,
+      "bytes": 1532,
+      "grupos_filas": 1
+    },
+    "supplier": {
+      "archivos": 1,
+      "bytes": 5802521,
+      "grupos_filas": 1
+    }
+  },
+  "bytes_total": 2929457941,
+  "archivos_total": 23,
+  "versiones_delta": {
+    "customer": 0,
+    "lineitem": 0,
+    "nation": 0,
+    "orders": 0,
+    "part": 0,
+    "partsupp": 0,
+    "region": 0,
+    "supplier": 0
+  }
+}

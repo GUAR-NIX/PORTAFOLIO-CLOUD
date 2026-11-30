@@ -1,0 +1,71 @@
+{
+  "variante": {
+    "nombre": "delta_base",
+    "formato": "delta",
+    "descripcion": "Delta Lake con los mismos ajustes que pq_base (zstd, 122.880 filas, ~256 MB)",
+    "cambia": "formato de tabla (frente a pq_base)",
+    "compresion": "zstd",
+    "filas_grupo": 122880,
+    "bytes_archivo": 268435456,
+    "orden": {},
+    "particion": {},
+    "zorder": {}
+  },
+  "sf": 10.0,
+  "segundos_escritura": 45.2,
+  "extra": {},
+  "tablas": {
+    "customer": {
+      "archivos": 1,
+      "bytes": 89475515,
+      "grupos_filas": 13
+    },
+    "lineitem": {
+      "archivos": 8,
+      "bytes": 1942388982,
+      "grupos_filas": 493
+    },
+    "nation": {
+      "archivos": 1,
+      "bytes": 2667,
+      "grupos_filas": 1
+    },
+    "orders": {
+      "archivos": 2,
+      "bytes": 476668629,
+      "grupos_filas": 123
+    },
+    "part": {
+      "archivos": 1,
+      "bytes": 47599430,
+      "grupos_filas": 17
+    },
+    "partsupp": {
+      "archivos": 2,
+      "bytes": 314979489,
+      "grupos_filas": 66
+    },
+    "region": {
+      "archivos": 1,
+      "bytes": 1532,
+      "grupos_filas": 1
+    },
+    "supplier": {
+      "archivos": 1,
+      "bytes": 5802521,
+      "grupos_filas": 1
+    }
+  },
+  "bytes_total": 2876918765,
+  "archivos_total": 17,
+  "versiones_delta": {
+    "customer": 0,
+    "lineitem": 0,
+    "nation": 0,
+    "orders": 0,
+    "part": 0,
+    "partsupp": 0,
+    "region": 0,
+    "supplier": 0
+  }
+}

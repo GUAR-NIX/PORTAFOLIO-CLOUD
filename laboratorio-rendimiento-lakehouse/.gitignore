@@ -1,0 +1,10 @@
+# TPC-H generado y variantes (se regeneran con lab_lakehouse.generar y lab_lakehouse.variantes; ~30 GB en SF10)
+data/
+# Mediciones de humo con SF pequeño (las de SF10 sí se versionan)
+reports/mediciones/sf0.01/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/

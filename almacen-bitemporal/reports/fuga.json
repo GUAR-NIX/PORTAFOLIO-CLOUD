@@ -1,0 +1,61 @@
+{
+  "clientes": 20000,
+  "eventos": 420664,
+  "eventos_por_atributo": {
+    "deuda": 191001,
+    "estado": 39204,
+    "plan": 63018,
+    "quejas": 127441
+  },
+  "anulaciones": 807,
+  "duplicados": 12252,
+  "llegan_despues_de_su_validez_dias_p50_p95": [
+    1.04,
+    29.36
+  ],
+  "lotes_diarios": 412,
+  "segundos_carga_incremental": 44.5,
+  "filas_historia": 706770,
+  "bajas": 9025,
+  "diferencias_incremental_vs_completo": 0,
+  "contra_referencia_python": {
+    "claves_comprobadas": 400,
+    "claves_distintas": 0
+  },
+  "modelos": {
+    "ejemplos_entreno": 169592,
+    "ejemplos_prueba": 60602,
+    "tasa_de_baja_prueba": 0.0451,
+    "estrategias": {
+      "ingenua": {
+        "auc_fuera_de_linea": 0.9761,
+        "auc_en_produccion": 0.5,
+        "precision_top5_fuera_de_linea": 0.5043,
+        "precision_top5_en_produccion": 0.0495,
+        "ejemplos_que_ven_moroso_o_baja": 0.0945
+      },
+      "solo_tiempo_valido": {
+        "auc_fuera_de_linea": 0.9224,
+        "auc_en_produccion": 0.584,
+        "precision_top5_fuera_de_linea": 0.6571,
+        "precision_top5_en_produccion": 0.0908,
+        "ejemplos_que_ven_moroso_o_baja": 0.0302
+      },
+      "bitemporal": {
+        "auc_fuera_de_linea": 0.6524,
+        "auc_en_produccion": 0.6524,
+        "precision_top5_fuera_de_linea": 0.1373,
+        "precision_top5_en_produccion": 0.1373,
+        "ejemplos_que_ven_moroso_o_baja": 0.0
+      }
+    },
+    "cortes_entreno_dias": [
+      90,
+      240
+    ],
+    "cortes_prueba_dias": [
+      272,
+      328
+    ]
+  }
+}

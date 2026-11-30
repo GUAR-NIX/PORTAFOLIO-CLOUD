@@ -1,0 +1,73 @@
+{
+  "eventos_en_vivo": 86287,
+  "instantanea": {
+    "pagina": 1742,
+    "proyecto": 78
+  },
+  "tablas": {
+    "pagina": {
+      "filas_postgres": 73382,
+      "filas_plata": 73382,
+      "diferencias_plata_vs_postgres": 0,
+      "diferencias_reconstruida_vs_postgres": 0,
+      "claves_duplicadas_en_plata": 0,
+      "cambios_en_bronce": 83450,
+      "cambios_segun_el_testigo": 83450,
+      "por_operacion": {
+        "I": {
+          "bronce": 71687,
+          "testigo": 71687
+        },
+        "U": {
+          "bronce": 11716,
+          "testigo": 11716
+        },
+        "D": {
+          "bronce": 47,
+          "testigo": 47
+        }
+      },
+      "cambios_duplicados_en_bronce": 0,
+      "filas_a_mitad_de_la_captura": 37002,
+      "versiones_delta_plata": 1024
+    },
+    "proyecto": {
+      "filas_postgres": 221,
+      "filas_plata": 221,
+      "diferencias_plata_vs_postgres": 0,
+      "diferencias_reconstruida_vs_postgres": 0,
+      "claves_duplicadas_en_plata": 0,
+      "cambios_en_bronce": 84343,
+      "cambios_segun_el_testigo": 84343,
+      "por_operacion": {
+        "I": {
+          "bronce": 143,
+          "testigo": 143
+        },
+        "U": {
+          "bronce": 84200,
+          "testigo": 84200
+        },
+        "D": {
+          "bronce": 0,
+          "testigo": 0
+        }
+      },
+      "cambios_duplicados_en_bronce": 0,
+      "filas_a_mitad_de_la_captura": 184,
+      "versiones_delta_plata": 1015
+    }
+  },
+  "latencia_commit_a_plata_s": {
+    "cambios_medidos": 83208,
+    "p50": 2.66,
+    "p95": 59.42,
+    "p99": 189.49,
+    "max": 223.15
+  },
+  "lotes": 1012,
+  "procesos_consumidor": 8,
+  "reenviados_y_descartados": 916,
+  "correcto": true,
+  "minutos": 60.0
+}

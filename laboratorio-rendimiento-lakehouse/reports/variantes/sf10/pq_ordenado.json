@@ -1,0 +1,68 @@
+{
+  "variante": {
+    "nombre": "pq_ordenado",
+    "formato": "parquet",
+    "descripcion": "lineitem ordenado por l_shipdate y orders por o_orderdate",
+    "cambia": "ordenación por columnas de filtro",
+    "compresion": "zstd",
+    "filas_grupo": 122880,
+    "bytes_archivo": 268435456,
+    "orden": {
+      "lineitem": [
+        "l_shipdate"
+      ],
+      "orders": [
+        "o_orderdate"
+      ]
+    },
+    "particion": {},
+    "zorder": {}
+  },
+  "sf": 10.0,
+  "segundos_escritura": 87.5,
+  "extra": {},
+  "tablas": {
+    "customer": {
+      "archivos": 1,
+      "bytes": 79836490,
+      "grupos_filas": 13
+    },
+    "lineitem": {
+      "archivos": 6,
+      "bytes": 1539307151,
+      "grupos_filas": 489
+    },
+    "nation": {
+      "archivos": 1,
+      "bytes": 2022,
+      "grupos_filas": 1
+    },
+    "orders": {
+      "archivos": 2,
+      "bytes": 395846383,
+      "grupos_filas": 123
+    },
+    "part": {
+      "archivos": 1,
+      "bytes": 41110611,
+      "grupos_filas": 18
+    },
+    "partsupp": {
+      "archivos": 2,
+      "bytes": 281883134,
+      "grupos_filas": 66
+    },
+    "region": {
+      "archivos": 1,
+      "bytes": 1009,
+      "grupos_filas": 1
+    },
+    "supplier": {
+      "archivos": 1,
+      "bytes": 5110155,
+      "grupos_filas": 1
+    }
+  },
+  "bytes_total": 2343096955,
+  "archivos_total": 15
+}

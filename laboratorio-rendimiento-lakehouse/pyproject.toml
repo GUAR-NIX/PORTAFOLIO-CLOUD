@@ -1,0 +1,23 @@
+[project]
+name = "laboratorio-rendimiento-lakehouse"
+version = "1.0.0"
+description = "TPC-H performance lab: Parquet layout and Delta Lake vs. query time, DuckDB and DataFusion"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+# Versiones exactas en requirements.txt
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["lab_lakehouse", "conftest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-p no:cacheprovider"

@@ -1,0 +1,159 @@
+{
+  "latencia_s": {
+    "toda_la_captura": {
+      "cambios": 83208,
+      "p50": 2.66,
+      "p95": 59.42,
+      "p99": 189.49,
+      "max": 223.15
+    },
+    "marcha_normal": {
+      "cambios": 58085,
+      "p50": 2.56,
+      "p95": 4.64,
+      "p99": 5.25,
+      "max": 6.04
+    }
+  },
+  "nota_latencia": "marcha_normal excluye los cambios confirmados entre 30 s antes y 60 s después de cada fallo o arranque del consumidor",
+  "lotes": {
+    "n": 1012,
+    "procesos": 8,
+    "segundos_p50": 1.06,
+    "segundos_p95": 1.74,
+    "cambios_recibidos": 168239,
+    "lote_mas_grande": 4001
+  },
+  "totales": {
+    "proyectos": 221,
+    "ediciones": 85244,
+    "nuevas": 16881,
+    "borrados": 737,
+    "renombres": 306
+  },
+  "proyectos": [
+    {
+      "wiki": "commonswiki",
+      "ediciones": 26288,
+      "nuevas": 325,
+      "borrados": 515,
+      "renombres": 81
+    },
+    {
+      "wiki": "wikidatawiki",
+      "ediciones": 14157,
+      "nuevas": 2271,
+      "borrados": 3,
+      "renombres": 0
+    },
+    {
+      "wiki": "enwiki",
+      "ediciones": 10142,
+      "nuevas": 228,
+      "borrados": 67,
+      "renombres": 72
+    },
+    {
+      "wiki": "ttwiki",
+      "ediciones": 9588,
+      "nuevas": 8860,
+      "borrados": 0,
+      "renombres": 0
+    },
+    {
+      "wiki": "zhwikisource",
+      "ediciones": 3478,
+      "nuevas": 3417,
+      "borrados": 0,
+      "renombres": 9
+    },
+    {
+      "wiki": "ruwiktionary",
+      "ediciones": 3046,
+      "nuevas": 7,
+      "borrados": 0,
+      "renombres": 0
+    },
+    {
+      "wiki": "frwiki",
+      "ediciones": 1568,
+      "nuevas": 63,
+      "borrados": 2,
+      "renombres": 7
+    },
+    {
+      "wiki": "urwiki",
+      "ediciones": 1277,
+      "nuevas": 100,
+      "borrados": 0,
+      "renombres": 0
+    },
+    {
+      "wiki": "itwiki",
+      "ediciones": 1094,
+      "nuevas": 89,
+      "borrados": 4,
+      "renombres": 4
+    },
+    {
+      "wiki": "dewiki",
+      "ediciones": 1048,
+      "nuevas": 34,
+      "borrados": 16,
+      "renombres": 5
+    }
+  ],
+  "filas_de_bitacora_pagina": {
+    "D": 129,
+    "I": 71687,
+    "K": 82,
+    "R": 1742,
+    "U": 11634
+  },
+  "p50_normal_por_10_min": [
+    {
+      "desde_min": 0,
+      "cambios": 8784,
+      "p50": 1.88
+    },
+    {
+      "desde_min": 10,
+      "cambios": 12390,
+      "p50": 2.09
+    },
+    {
+      "desde_min": 20,
+      "cambios": 10049,
+      "p50": 2.49
+    },
+    {
+      "desde_min": 30,
+      "cambios": 10159,
+      "p50": 2.87
+    },
+    {
+      "desde_min": 40,
+      "cambios": 5277,
+      "p50": 3.07
+    },
+    {
+      "desde_min": 50,
+      "cambios": 11356,
+      "p50": 3.55
+    },
+    {
+      "desde_min": 60,
+      "cambios": 70,
+      "p50": 3.23
+    }
+  ],
+  "lago_en_disco_mb_sin_vacuum": 2327.2,
+  "archivos_vigentes": {
+    "bronce": 38,
+    "plata": 1
+  },
+  "sistema": {
+    "cpu_logicas": 32,
+    "plataforma": "win32"
+  }
+}

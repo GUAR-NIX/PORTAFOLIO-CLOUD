@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitemporal warehouse</title>
+<style>
+:root{--bg:#f9f9f7;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--grid:#e1e0d9;--s1:#2a78d6;--s2:#eb6834;--ok:#006300;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--grid:#2c2c2a;--s1:#3987e5;--s2:#d95926;--ok:#0ca30c;--bad:#e66767;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--grid:#2c2c2a;--s1:#3987e5;--s2:#d95926;--ok:#0ca30c;--bad:#e66767;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 48px}
+header{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:16px;margin:0 0 2px}
+p{margin:0;color:var(--ink2);max-width:72ch}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0 4px}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:16px}
+.kpi b{display:block;font-size:26px;line-height:1.15}
+.kpi span{color:var(--ink2);font-size:13px}
+section.card{margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+svg{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
+text{fill:var(--ink2);font-size:12px}
+.lbl{fill:var(--ink)}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--ink2)}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:8px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{color:var(--ink2);font-weight:600}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:6px 10px;font-size:12.5px;box-shadow:0 4px 16px #0003;opacity:0;z-index:3}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1 data-t="titulo"></h1><p id="sub"></p></div><button id="idioma" type="button"></button></header>
+<div class="kpis" id="kpis"></div>
+<div class="two">
+<section class="card"><h2 data-t="g1"></h2><p data-t="g1s"></p><svg id="g1" viewBox="0 0 460 270" role="img"></svg><div class="leyenda" id="ley1"></div></section>
+<section class="card"><h2 data-t="g2"></h2><p data-t="g2s"></p><div class="scroll"><table id="tesc"></table></div></section>
+</div>
+<div class="two">
+<section class="card"><h2 data-t="mut"></h2><p data-t="muts"></p><div class="scroll"><table id="tmut"></table></div></section>
+<section class="card"><h2 data-t="dat"></h2><p data-t="dats"></p><div class="scroll"><table id="tdat"></table></div></section>
+</div>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const R={"fuga": {"clientes": 20000, "eventos": 420664, "eventos_por_atributo": {"deuda": 191001, "estado": 39204, "plan": 63018, "quejas": 127441}, "anulaciones": 807, "duplicados": 12252, "llegan_despues_de_su_validez_dias_p50_p95": [1.04, 29.36], "lotes_diarios": 412, "segundos_carga_incremental": 44.5, "filas_historia": 706770, "bajas": 9025, "diferencias_incremental_vs_completo": 0, "contra_referencia_python": {"claves_comprobadas": 400, "claves_distintas": 0}, "modelos": {"ejemplos_entreno": 169592, "ejemplos_prueba": 60602, "tasa_de_baja_prueba": 0.0451, "estrategias": {"ingenua": {"auc_fuera_de_linea": 0.9761, "auc_en_produccion": 0.5, "precision_top5_fuera_de_linea": 0.5043, "precision_top5_en_produccion": 0.0495, "ejemplos_que_ven_moroso_o_baja": 0.0945}, "solo_tiempo_valido": {"auc_fuera_de_linea": 0.9224, "auc_en_produccion": 0.584, "precision_top5_fuera_de_linea": 0.6571, "precision_top5_en_produccion": 0.0908, "ejemplos_que_ven_moroso_o_baja": 0.0302}, "bitemporal": {"auc_fuera_de_linea": 0.6524, "auc_en_produccion": 0.6524, "precision_top5_fuera_de_linea": 0.1373, "precision_top5_en_produccion": 0.1373, "ejemplos_que_ven_moroso_o_baja": 0.0}}, "cortes_entreno_dias": [90, 240], "cortes_prueba_dias": [272, 328]}}, "escala": [{"clientes": 10000, "eventos": 208440, "filas_historia": 349765, "segundos_carga_historica": 1.93, "lotes_medidos": 30, "claves_por_lote_mediana": 439.5, "segundos_por_lote": {"p50": 0.157, "p95": 0.268, "max": 0.31}, "segundos_reconstruccion_completa": {"mediana": 1.28, "min": 1.17, "max": 1.38}, "diferencias_incremental_vs_completo": 0}, {"clientes": 50000, "eventos": 1051865, "filas_historia": 1767932, "segundos_carga_historica": 5.5, "lotes_medidos": 30, "claves_por_lote_mediana": 2276.5, "segundos_por_lote": {"p50": 0.261, "p95": 0.559, "max": 0.723}, "segundos_reconstruccion_completa": {"mediana": 4.96, "min": 4.95, "max": 7.16}, "diferencias_incremental_vs_completo": 0}, {"clientes": 200000, "eventos": 4201495, "filas_historia": 7058330, "segundos_carga_historica": 16.99, "lotes_medidos": 30, "claves_por_lote_mediana": 9048.0, "segundos_por_lote": {"p50": 0.663, "p95": 0.925, "max": 1.167}, "segundos_reconstruccion_completa": {"mediana": 18.55, "min": 17.46, "max": 20.21}, "diferencias_incremental_vs_completo": 0}], "mutaciones": {"control_sin_fallos": true, "roturas": 8, "detectadas": 8, "detalle": [{"rotura": "(sin cambios: control)", "propiedades_que_fallan": []}, {"rotura": "un duplicado tardío cuenta con su última llegada", "propiedades_que_fallan": ["test_incremental_igual_a_la_referencia_en_cualquier_orden", "test_lo_que_se_sabia_en_cada_instante"]}, {"rotura": "en un empate de llegada gana el id menor", "propiedades_que_fallan": ["test_incremental_igual_a_la_referencia_en_cualquier_orden", "test_lo_que_se_sabia_en_cada_instante"]}, {"rotura": "gana el evento más antiguo", "propiedades_que_fallan": ["test_incremental_igual_a_la_referencia_en_cualquier_orden", "test_lo_que_se_sabia_en_cada_instante"]}, {"rotura": "las anulaciones se ignoran", "propiedades_que_fallan": ["test_incremental_igual_a_la_referencia_en_cualquier_orden", "test_lo_que_se_sabia_en_cada_instante"]}, {"rotura": "un tramo que reaparece se junta con el anterior", "propiedades_que_fallan": ["test_incremental_igual_a_la_referencia_en_cualquier_orden", "test_intervalos_bien_formados_y_sin_solapes", "test_lo_que_se_sabia_en_cada_instante"]}, {"rotura": "se ve un evento antes de que llegue", "propiedades_que_fallan": ["test_incremental_igual_a_la_referencia_en_cualquier_orden", "test_lo_que_se_sabia_en_cada_instante"]}, {"rotura": "un lote no borra la historia vieja de sus claves", "propiedades_que_fallan": ["test_incremental_igual_a_la_referencia_en_cualquier_orden", "test_intervalos_bien_formados_y_sin_solapes", "test_lo_que_se_sabia_en_cada_instante", "test_reconstruir_desde_cero_da_lo_mismo"]}, {"rotura": "el lote recalcula solo con sus propios eventos", "propiedades_que_fallan": ["test_incremental_igual_a_la_referencia_en_cualquier_orden", "test_lo_que_se_sabia_en_cada_instante", "test_reconstruir_desde_cero_da_lo_mismo", "test_repetir_un_lote_no_cambia_nada"]}]}, "entorno": {"cpu_logicas": 32, "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD", "sistema": "Windows-11-10.0.26200-SP0", "python": "3.12.10", "duckdb": "2.0.1", "scikit_learn": "1.9.1", "minutos": 5.0}};
+const T={es:{titulo:"Almacén bitemporal y uniones sin fuga",btn:"English",
+sub:f=>`Un mundo simulado de ${f.clientes.toLocaleString("es-EC")} clientes con llegadas tardías, correcciones, duplicados y escrituras retroactivas. Un solo equipo local.`,
+k:["Historias al azar que cumplen las 5 propiedades","Roturas a propósito detectadas","AUC real de la unión ingenua","AUC real de la unión bitemporal","Diferencias incremental / completo"],
+g1:"El mismo modelo, en pruebas y en producción",g1s:"AUC según cómo se unieron las variables. En producción solo existe lo que se sabía en cada momento.",
+off:"En pruebas",prod:"En producción",azar:"azar",est:{ingenua:"Ingenua",solo_tiempo_valido:"Solo tiempo válido",bitemporal:"Bitemporal"},
+g2:"Coste de actualizar cada día",g2s:"Lote incremental frente a reconstruir toda la historia; mismo resultado en ambos caminos.",
+te:["Clientes","Eventos","Lote diario p50","Lote diario p95","Reconstruir todo","Diferencias"],
+mut:"¿Las pruebas detectan errores?",muts:"Cada fila rompe una regla del motor; debe fallar al menos una propiedad.",tm:["Rotura","Propiedades que fallan"],
+dat:"El mundo simulado",dats:"Los problemas que el almacén tiene que resolver.",
+td:["Eventos","Duplicados","Anulaciones","Llegada tras su validez (p50 / p95, días)","Lotes diarios","Bajas de clientes"]},
+en:{titulo:"Bitemporal warehouse and leak-free joins",btn:"Español",
+sub:f=>`A simulated world of ${f.clientes.toLocaleString("en-US")} customers with late arrivals, corrections, duplicates and retroactive writes. One local machine.`,
+k:["Random histories meeting all 5 properties","Deliberate breakages detected","Real AUC of the naive join","Real AUC of the bitemporal join","Differences incremental / full"],
+g1:"The same model, offline and in production",g1s:"AUC by how features were joined. In production only what was known at each moment exists.",
+off:"Offline",prod:"In production",azar:"chance",est:{ingenua:"Naive",solo_tiempo_valido:"Valid time only",bitemporal:"Bitemporal"},
+g2:"Cost of each daily update",g2s:"Incremental batch versus rebuilding the whole history; both paths give the same result.",
+te:["Customers","Events","Daily batch p50","Daily batch p95","Full rebuild","Differences"],
+mut:"Do the tests catch errors?",muts:"Each row breaks one rule of the engine; at least one property must fail.",tm:["Breakage","Failing properties"],
+dat:"The simulated world",dats:"The problems the warehouse has to solve.",
+td:["Events","Duplicates","Retractions","Arrival after validity (p50 / p95, days)","Daily batches","Customer churns"]}};
+const MUT_EN={"(sin cambios: control)":"(no change: control)","un duplicado tardío cuenta con su última llegada":"a late duplicate counts with its last arrival","en un empate de llegada gana el id menor":"on an arrival tie the smaller id wins","gana el evento más antiguo":"the oldest event wins","las anulaciones se ignoran":"retractions are ignored","un tramo que reaparece se junta con el anterior":"a segment that reappears is merged with the earlier one","se ve un evento antes de que llegue":"an event is visible before it arrives","un lote no borra la historia vieja de sus claves":"a batch does not delete the old history of its keys","el lote recalcula solo con sus propios eventos":"a batch recomputes from its own events only"};
+let L="en";const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const num=(n,d=0)=>n.toLocaleString(L==="es"?"es-EC":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e}
+const tip=$("#tip");function ver(e,l){tip.replaceChildren(...l.map(x=>{const d=document.createElement("div");d.textContent=x;return d}));tip.style.opacity=1;
+ tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14)+"px";tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-10)+"px"}
+const fuera=()=>tip.style.opacity=0;
+function tabla(t,cab,filas){t.replaceChildren();const a=(p,n,x)=>{const e=document.createElement(n);if(Array.isArray(x)){e.textContent=x[0];e.className=x[1]}else e.textContent=x;p.append(e)};
+ const h=document.createElement("tr");cab.forEach(x=>a(h,"th",x));t.append(h);for(const f of filas){const r=document.createElement("tr");f.forEach(x=>a(r,"td",x));t.append(r)}}
+function barras(){const svg=$("#g1"),t=T[L],W=460,H=270,m={l:34,r:8,t:16,b:30};svg.replaceChildren();
+ const E=Object.entries(R.fuga.modelos.estrategias),Y=v=>H-m.b-(H-m.t-m.b)*v,bw=(W-m.l-m.r)/E.length;
+ for(const v of [0,.25,.5,.75,1]){el(svg,"line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:"var(--grid)"});el(svg,"text",{x:m.l-6,y:Y(v)+4,"text-anchor":"end"},num(v,2))}
+ el(svg,"line",{x1:m.l,x2:W-m.r,y1:Y(.5),y2:Y(.5),stroke:"var(--ink2)","stroke-dasharray":"2 4"});el(svg,"text",{x:W-m.r,y:Y(.5)-5,"text-anchor":"end"},t.azar);
+ E.forEach(([k,v],i)=>{const x0=m.l+i*bw;el(svg,"text",{x:x0+bw/2,y:H-8,"text-anchor":"middle",class:"lbl"},t.est[k]);
+  [["auc_fuera_de_linea","var(--s1)",t.off],["auc_en_produccion","var(--s2)",t.prod]].forEach(([c,col,n],j)=>{const w=bw*.3,x=x0+bw*.18+j*(w+4),val=v[c];
+   el(svg,"path",{d:`M${x} ${Y(0)}V${Y(val)+4}q0-4 4-4h${w-8}q4 0 4 4V${Y(0)}z`,fill:col});
+   el(svg,"text",{x:x+w/2,y:Y(val)-5,"text-anchor":"middle",class:"lbl"},num(val,2));
+   const z=el(svg,"rect",{x,y:m.t,width:w,height:H-m.t-m.b,fill:"transparent"});z.onpointermove=e=>ver(e,[t.est[k],n+": "+num(val,3)]);z.onpointerleave=fuera})});
+ $("#ley1").replaceChildren(...[["var(--s1)",t.off],["var(--s2)",t.prod]].map(([c,n])=>{const s=document.createElement("span"),i=document.createElement("i");i.style.background=c;s.append(i,n);return s}))}
+function todo(){const t=T[L],f=R.fuga,E=f.modelos.estrategias,M=R.mutaciones;document.documentElement.lang=L;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);$("#sub").textContent=t.sub(f);$("#idioma").textContent=t.btn;
+ const dif=f.diferencias_incremental_vs_completo+R.escala.reduce((a,e)=>a+e.diferencias_incremental_vs_completo,0);
+ const ks=[num(2000),`${M.detectadas} / ${M.roturas}`,num(E.ingenua.auc_en_produccion,2),num(E.bitemporal.auc_en_produccion,2),num(dif)];
+ $("#kpis").replaceChildren(...ks.map((x,i)=>{const c=document.createElement("div");c.className="card kpi";const b=document.createElement("b"),s=document.createElement("span");b.textContent=x;s.textContent=t.k[i];c.append(b,s);return c}));
+ barras();
+ tabla($("#tesc"),t.te,R.escala.map(e=>[num(e.clientes),num(e.eventos),num(e.segundos_por_lote.p50,2)+" s",num(e.segundos_por_lote.p95,2)+" s",num(e.segundos_reconstruccion_completa.mediana,2)+" s",[(e.diferencias_incremental_vs_completo?"✗ ":"✓ ")+num(e.diferencias_incremental_vs_completo),e.diferencias_incremental_vs_completo?"bad":"ok"]]));
+ tabla($("#tmut"),t.tm,M.detalle.map((d,i)=>{const n=d.propiedades_que_fallan.length,bien=i===0?n===0:n>0;return [L==="es"?d.rotura:(MUT_EN[d.rotura]??d.rotura),[(bien?"✓ ":"✗ ")+n+" / 5",bien?"ok":"bad"]]}));
+ const ll=f.llegan_despues_de_su_validez_dias_p50_p95;
+ tabla($("#tdat"),["",""],[[t.td[0],num(f.eventos)],[t.td[1],num(f.duplicados)],[t.td[2],num(f.anulaciones)],[t.td[3],num(ll[0],2)+" / "+num(ll[1],2)],[t.td[4],num(f.lotes_diarios)],[t.td[5],num(f.bajas)]]);
+ $("#tdat tr").remove()}
+$("#idioma").onclick=()=>{L=L==="en"?"es":"en";todo()};L=(navigator.language||"en").startsWith("es")?"es":"en";todo();
+</script>
+</body>
+</html>

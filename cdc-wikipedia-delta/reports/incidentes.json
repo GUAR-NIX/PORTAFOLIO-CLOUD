@@ -1,0 +1,87 @@
+[
+  {
+    "t": 0.0,
+    "hora": "2026-11-25T16:33:52.954+00:00",
+    "evento": "inicio",
+    "postgres": 180006
+  },
+  {
+    "t": 90.0,
+    "hora": "2026-11-25T16:35:22.961+00:00",
+    "evento": "consumidor_conectado"
+  },
+  {
+    "t": 362.4,
+    "hora": "2026-11-25T16:39:55.379+00:00",
+    "evento": "matar_consumidor"
+  },
+  {
+    "t": 655.0,
+    "hora": "2026-11-25T16:44:47.894+00:00",
+    "evento": "fallo_tras_bronce",
+    "codigo": 137
+  },
+  {
+    "t": 936.9,
+    "hora": "2026-11-25T16:49:29.820+00:00",
+    "evento": "matar_fuente"
+  },
+  {
+    "t": 1229.0,
+    "hora": "2026-11-25T16:54:21.926+00:00",
+    "evento": "columna_nueva",
+    "columna": "es_menor"
+  },
+  {
+    "t": 1520.2,
+    "hora": "2026-11-25T16:59:13.171+00:00",
+    "evento": "fallo_tras_plata",
+    "codigo": 137
+  },
+  {
+    "t": 1802.7,
+    "hora": "2026-11-25T17:03:55.637+00:00",
+    "evento": "caida_postgres"
+  },
+  {
+    "t": 1818.8,
+    "hora": "2026-11-25T17:04:11.707+00:00",
+    "evento": "postgres_arriba"
+  },
+  {
+    "t": 2161.5,
+    "hora": "2026-11-25T17:09:54.384+00:00",
+    "evento": "matar_consumidor"
+  },
+  {
+    "t": 2451.5,
+    "hora": "2026-11-25T17:14:44.434+00:00",
+    "evento": "pausa_consumidor",
+    "segundos": 216
+  },
+  {
+    "t": 2668.6,
+    "hora": "2026-11-25T17:18:21.556+00:00",
+    "evento": "fin_pausa"
+  },
+  {
+    "t": 2955.8,
+    "hora": "2026-11-25T17:23:08.719+00:00",
+    "evento": "matar_consumidor"
+  },
+  {
+    "t": 3241.3,
+    "hora": "2026-11-25T17:27:54.210+00:00",
+    "evento": "matar_consumidor"
+  },
+  {
+    "t": 3602.3,
+    "hora": "2026-11-25T17:33:55.211+00:00",
+    "evento": "fuente_detenida"
+  },
+  {
+    "t": 3605.0,
+    "hora": "2026-11-25T17:33:57.967+00:00",
+    "evento": "fin"
+  }
+]
