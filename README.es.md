@@ -2,7 +2,7 @@
 
 # Portafolio de Ingeniería de datos y Cloud
 
-Captura de cambios (CDC), streaming, orquestación, modern data stack, serverless, Kubernetes y lakehouse con Iceberg, ejecutados en local con Docker y con infraestructura como código lista para la nube.
+Captura de cambios (CDC), almacén bitemporal, pruebas de corrección y rendimiento de lakehouse, streaming, orquestación, modern data stack, serverless, Kubernetes y lakehouse con Iceberg, ejecutados en local con Docker y con infraestructura como código lista para la nube.
 
 **Herramientas principales:** Docker · Spark · Airflow · Dagster · dbt · Kubernetes · Terraform · Iceberg · PostgreSQL · LightGBM · FastAPI · Power BI
 
@@ -19,6 +19,9 @@ INEC a un modelo desplegado públicamente. **En vivo:** [app con simulador](http
 | Proyecto | De qué trata |
 |---|---|
 | [**📊 Observatorio laboral del Ecuador · ENEMDU → dbt → ML → Power BI**](observatorio-laboral-ec/README.es.md) ⭐ | Proyecto integrador de punta a punta con los microdatos de la encuesta de empleo del INEC: ingesta automatizada a PostgreSQL (Neon), dbt incremental con 37 tests y publicación auditada, tasas oficiales reproducidas, Power BI, modelo LightGBM explicable (AUC 0,91), pronóstico con backtesting, API en Docker, monitor de deriva y pipeline semanal. **En vivo:** [app](https://observatorio-laboral-ec.streamlit.app) · [tablero](https://datastudio.google.com/reporting/a932a4c2-ecc6-4148-afd1-df75157ebdb0) |
+| [**Almacén bitemporal · pruebas por propiedades y uniones point-in-time sin fuga**](almacen-bitemporal/README.es.md) | Historia bitemporal incremental demostrada igual a la reconstrucción completa en 2.000 historias al azar. Con una unión ingenua, un modelo de bajas da AUC 0,98 en pruebas y 0,50 en producción; con la bitemporal, 0,65 en ambos. |
+| [**ACID de Delta Lake bajo fuego**](delta-acid-concurrencia/README.es.md) | Escritores concurrentes, compactación y 434 procesos matados contra Delta Lake: 21.466 versiones verificadas una a una con 0 anomalías, controles positivos y sesgo de escritura comparado con PostgreSQL. |
+| [**Laboratorio de rendimiento de lakehouse · TPC-H SF10**](laboratorio-rendimiento-lakehouse/README.es.md) | 11 formas de escribir los mismos datos (Parquet y Delta) consultadas con DuckDB y DataFusion: 22 consultas con resultados idénticos en 32 combinaciones, bytes leídos y efectos de ordenar, particionar y cambiar el tamaño de archivos y grupos de filas. |
 | [**CDC de Wikipedia en vivo · replicación lógica de PostgreSQL → Delta Lake**](cdc-wikipedia-delta/README.es.md) | Captura de cambios con un decodificador de `pgoutput` escrito desde cero y escritura exactamente una vez: 167.793 cambios replicados en una hora en vivo con 9 fallos provocados y 0 filas distintas de PostgreSQL. |
 | [**Ingesta diaria de APIs públicas con Apache Airflow · clima del Ecuador + Banco Mundial**](airflow-apis-postgres/README.es.md) | Orquestación con Apache Airflow 3.3 en Docker Compose: tres DAG que traen el clima diario de 13 ciudades del Ecuador (Open-Meteo) y 10 indicadores del Banco Mundial para Ecuador y 7 países de la región, y los cargan en Postgres… |
 | [**☁️ API de clima del Ecuador en Kubernetes · FastAPI, Helm y observabilidad**](kubernetes-api-clima/README.es.md) | API FastAPI y aplicación Streamlit para consultar 4.392 observaciones diarias de clima de 12 ciudades del Ecuador durante 2024, desplegadas en un clúster kind local con Helm, Ingress, HPA, metrics-server, Prometheus y Grafana.… |
