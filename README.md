@@ -2,18 +2,17 @@
 
 # Data engineering and cloud portfolio
 
-Eleven projects: an automated data platform, change data capture, a bitemporal warehouse, lakehouse correctness and performance tests, streaming, orchestration, a lakehouse, an asset-based stack, serverless and Kubernetes.
-Each one has code, tests, a CI workflow and results measured in a real run.
+Eleven independent projects: an automated data platform, change data capture, a bitemporal warehouse, lakehouse correctness
+and performance tests, streaming, orchestration, a lakehouse, an asset-based stack, serverless and Kubernetes. Each one has
+code, tests, a CI workflow and results measured in a real run.
 
 | Measured result | Project | Evidence |
 |---|---|---|
-| **20 of 20** official rates reproduced by a weekly pipeline, 37 dbt tests and audited publication | [Ecuador Labor Observatory](observatorio-laboral-ec/README.md) | [Runs](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/observatorio-laboral-ec-pipeline.yml) |
+| **20 of 20** official rates reproduced, checked by a scheduled weekly pipeline with 37 dbt tests and audited publication | [Ecuador Labor Observatory](observatorio-laboral-ec/README.md) | [Runs](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/observatorio-laboral-ec-pipeline.yml) |
 | AUC **0.98 offline but 0.50 in production** with a naive join; **0.65 in both** with a bitemporal join | [Bitemporal warehouse](almacen-bitemporal/README.md) | [Leakage](almacen-bitemporal/reports/fuga.json) · [scale](almacen-bitemporal/reports/escala.json) |
 | **0 anomalies** in 21,466 Delta Lake versions checked one by one with 434 processes killed | [Delta Lake ACID under fire](delta-acid-concurrencia/README.md) | [Campaigns](delta-acid-concurrencia/reports/campanas.json) |
-| **0 rows different** from PostgreSQL after 167,793 live changes and 9 injected failures | [Bitemporal warehouse](almacen-bitemporal/README.md) | Incremental bitemporal history proven equal to a full rebuild with property-based tests, and point-in-time joins that do not leak the future | [![CI](https://img.shields.io/github/actions/workflow/status/GUAR-NIX/PORTAFOLIO-CLOUD/almacen-bitemporal.yml?branch=main&label=CI)](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/almacen-bitemporal.yml) | [tests](almacen-bitemporal/tests) |
-| [Delta Lake ACID under fire](delta-acid-concurrencia/README.md) | Concurrent writers, compaction and killed processes against Delta Lake, with a version-by-version checker and positive controls | [![CI](https://img.shields.io/github/actions/workflow/status/GUAR-NIX/PORTAFOLIO-CLOUD/delta-acid-concurrencia.yml?branch=main&label=CI)](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/delta-acid-concurrencia.yml) | [tests](delta-acid-concurrencia/tests) |
-| [Lakehouse performance lab](laboratorio-rendimiento-lakehouse/README.md) | TPC-H SF10 written 11 ways (Parquet and Delta) and queried with DuckDB and DataFusion, with checksums and bytes read | [![CI](https://img.shields.io/github/actions/workflow/status/GUAR-NIX/PORTAFOLIO-CLOUD/laboratorio-rendimiento-lakehouse.yml?branch=main&label=CI)](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions/workflows/laboratorio-rendimiento-lakehouse.yml) | [tests](laboratorio-rendimiento-lakehouse/tests) |
-| [CDC from live Wikipedia](cdc-wikipedia-delta/README.md) | [Verification](cdc-wikipedia-delta/reports/verificacion.json) · [incidents](cdc-wikipedia-delta/reports/incidentes.json) |
+| **0 rows different** from PostgreSQL after 167,793 live changes and 9 injected failures | [CDC from live Wikipedia](cdc-wikipedia-delta/README.md) | [Verification](cdc-wikipedia-delta/reports/verificacion.json) · [incidents](cdc-wikipedia-delta/reports/incidentes.json) |
+| **22 of 22** TPC-H queries with identical checksums in 32 layout and engine combinations | [Lakehouse performance lab](laboratorio-rendimiento-lakehouse/README.md) | [Results](laboratorio-rendimiento-lakehouse/reports/resultados.json) |
 | **0 duplicates and 0 lost** in bronze and silver after 3 `docker kill` (2.9 million messages); main run with 11.4 million events | [GitHub activity streaming](streaming-github-redpanda-spark/README.md) | [Recovery](streaming-github-redpanda-spark/reports/metricas/recuperacion/verificacion.json) · [main run](streaming-github-redpanda-spark/reports/metricas/principal/verificacion.json) |
 | **410** backfill runs and 6,405 logged quality checks | [Scheduled ingestion with Airflow](airflow-apis-postgres/README.md) | [Results](airflow-apis-postgres/reports/resultados.json) |
 | **3 of 7** checks fail on a defective day, and `main` does not change (write-audit-publish) | [Lakehouse](lakehouse-iceberg-trino-nessie/README.md) | [Branches](lakehouse-iceberg-trino-nessie/reports/iceberg/05_ramas_nessie.json) |
@@ -28,7 +27,7 @@ Each one has code, tests, a CI workflow and results measured in a real run.
 | **A live demo** | [Ecuador Labor Observatory app](https://observatorio-laboral-ec.streamlit.app/?lang=en) ([project](observatorio-laboral-ec/README.md)) |
 | **CI and automation** | [Workflows](.github/workflows) · [runs](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/actions) |
 | **Infrastructure as code** | [AWS serverless](serverless-sismos-localstack/terraform) · [AWS lakehouse](lakehouse-iceberg-trino-nessie/terraform/aws) · [AWS streaming](streaming-github-redpanda-spark/infra/terraform/aws) · [GCP](modern-data-stack-dagster-dbt/terraform/gcp) |
-| **Design decisions** | [Observatory ADRs](observatorio-laboral-ec/docs/adr) (Spanish) and the decisions section of each full README |
+| **Design decisions** | [Observatory ADRs](observatorio-laboral-ec/docs/adr) (Spanish) and the decisions section of each README |
 
 ## Projects
 
@@ -48,9 +47,9 @@ Each one has code, tests, a CI workflow and results measured in a real run.
 
 ## What was deployed and what was not
 
-- **Public:** the observatory app, its dashboard and its weekly pipeline, on free cloud tiers.
-- **Local or emulated:** everything else runs on Docker, kind, LocalStack or a local PostgreSQL. Terraform for AWS and GCP in the lakehouse, streaming
-  and Dagster projects is validated in CI and was never applied; cost figures are estimates.
+- **Public:** the observatory app, its dashboard and its scheduled weekly pipeline, on free cloud tiers.
+- **Local or emulated:** everything else runs on Docker, kind, LocalStack or a local PostgreSQL. Terraform for AWS and GCP in
+  the lakehouse, streaming and Dagster projects is validated in CI and was never applied; cost figures are estimates.
 - Load and latency figures come from a laptop and are not production capacity.
 
 ## How to use this repository
@@ -60,9 +59,11 @@ git clone https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD.git
 cd PORTAFOLIO-CLOUD/<project>
 ```
 
-Inside each project, follow the reproduction section of its README and `docs/GUIA_PASO_A_PASO.md` (Spanish). Raw data are not
-versioned: every project has a script that gets them from the official source. The observatory page is in English in full; the other
-projects have an English summary and a full README in Spanish.
+Each project has a full README in English (`README.md`) and in Spanish (`README.es.md`); the step-by-step guides in
+`docs/GUIA_PASO_A_PASO.md` are in Spanish. Raw data are not stored in Git: every project has a script that downloads them from
+the official source. Large artifacts (the observatory's published model and Power BI file) are assets of the
+[`artifacts-v1` release](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/releases/tag/artifacts-v1), listed with their SHA-256 in
+[`artifacts.json`](artifacts.json) and downloaded with `python scripts/artifacts.py fetch`.
 
 ## Author
 

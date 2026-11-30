@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # 🌦️ Modern data stack local: Dagster + dbt + DuckDB + MinIO sobre NOAA GHCN-Daily
 

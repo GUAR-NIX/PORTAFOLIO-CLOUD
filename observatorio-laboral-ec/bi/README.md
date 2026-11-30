@@ -1,24 +1,25 @@
-# BI · Power BI y Looker Studio
+🇺🇸 **English** · 🇪🇸 [Español](README.es.md)
 
-Los dos tableros leen de **`marts.bi_mercado_laboral`** (vista con etiquetas legibles) y de
-**`marts.indicadores_nacionales`**, en Neon, con un **usuario de solo lectura** (`bi_lector`).
+# BI · Power BI and Looker Studio
 
-## Regla de oro: poblaciones, no tasas
-La vista trae **poblaciones expandidas** (suma del factor de expansión). Las tasas se calculan siempre como
-**suma ÷ suma** dentro de la herramienta. Nunca se promedian tasas: el promedio de tasas de provincias o meses da un
-resultado incorrecto.
+Both dashboards read from **`marts.bi_mercado_laboral`** (a view with readable labels) and from
+**`marts.indicadores_nacionales`**, on Neon, with a **read-only user** (`bi_lector`).
 
-## Representatividad (importante)
-La ENEMDU mensual es representativa **a nivel nacional**. Por provincia, un solo mes tiene muy pocos encuestados
-(Morona Santiago: 297 en mayo de 2026), así que **las cifras provinciales se calculan acumulando 12 meses**
-(unos 6.000 encuestados por provincia) y el tablero lo indica. Para sexo y área (urbana/rural) basta un mes.
+## Golden rule: populations, not rates
+The view carries **expanded populations** (sum of the expansion factor). Rates are always computed as **sum ÷ sum** inside
+the tool. Rates are never averaged: averaging province or month rates gives a wrong result.
 
-## Medidas DAX (Power BI)
+## Representativeness (important)
+The monthly ENEMDU survey is representative **at the national level**. By province, a single month has very few respondents
+(Morona Santiago: 297 in May 2026), so **provincial figures are computed over a rolling 12 months** (about 6,000 respondents
+per province) and the dashboard says so. For sex and area (urban/rural) one month is enough.
 
-Tabla `bi_mercado_laboral` (importada desde PostgreSQL):
+## DAX measures (Power BI)
 
-> Las medidas base se llaman `Total PEA`, `Total PET`, etc.: Power BI no permite que una medida se llame igual que
-> una columna (`pea`, `pet`…), sin distinguir mayúsculas.
+Table `bi_mercado_laboral` (imported from PostgreSQL). Measure names are in Spanish, as in the report:
+
+> The base measures are called `Total PEA`, `Total PET`, etc.: Power BI does not allow a measure to have the same name as a
+> column (`pea`, `pet`…), case-insensitively. PEA = labor force, PET = working-age population.
 
 ```dax
 Total PEA = SUM ( bi_mercado_laboral[pea] )
@@ -34,19 +35,19 @@ Tasa de informalidad = DIVIDE ( SUM ( bi_mercado_laboral[empleo_informal] ), [To
 Ingreso laboral medio = DIVIDE ( SUM ( bi_mercado_laboral[ingreso_laboral_total] ),
                                  SUM ( bi_mercado_laboral[empleo_con_ingreso] ) )
 
--- Tarjetas del último mes (mismo patrón para Participación, Empleo adecuado, Subempleo e Informalidad)
+-- Latest-month cards (same pattern for participation, adequate employment, underemployment and informality)
 Desempleo último mes =
     VAR fin = [Último periodo]
     RETURN CALCULATE ( [Tasa de desempleo], bi_mercado_laboral[fecha] = fin )
 
--- Último mes con datos y variación interanual (puntos porcentuales)
+-- Latest month with data and year-over-year change (percentage points)
 Último periodo = MAX ( bi_mercado_laboral[fecha] )
 Desempleo hace un año =
     VAR fin = [Último periodo]
     RETURN CALCULATE ( [Tasa de desempleo], bi_mercado_laboral[fecha] = EDATE ( fin, -12 ) )
 Variación interanual desempleo (pp) = ( [Desempleo último mes] - [Desempleo hace un año] ) * 100
 
--- Provincias: acumulado de los últimos 12 meses (representatividad)
+-- Provinces: rolling total of the last 12 months (representativeness)
 Informalidad 12 meses =
     VAR fin = [Último periodo]
     RETURN CALCULATE ( [Tasa de informalidad],
@@ -55,51 +56,51 @@ Desempleo 12 meses =
     VAR fin = [Último periodo]
     RETURN CALCULATE ( [Tasa de desempleo],
         bi_mercado_laboral[fecha] > EDATE ( fin, -12 ), bi_mercado_laboral[fecha] <= fin )
--- Igual para "Ingreso medio 12 meses" (sobre [Ingreso laboral medio]) y "Encuestados 12 meses" (sobre [Total encuestados])
+-- Same for "Ingreso medio 12 meses" (over [Ingreso laboral medio]) and "Encuestados 12 meses" (over [Total encuestados])
 ```
 
-Formato: las tasas en **Porcentaje con 1 decimal** (como publica el INEC); el ingreso en **Moneda, 0 decimales**.
+Format: rates as **Percentage with 1 decimal** (as INEC publishes them); income as **Currency, 0 decimals**.
 
-## Informe construido: `observatorio_laboral.pbix`
+## Built report: `observatorio_laboral.pbix`
 
-Abre el `.pbix` con Power BI Desktop (gratis). Al actualizar pedirá la contraseña de `bi_lector`: el archivo **no
-guarda contraseñas**. También está exportado a [`observatorio_laboral.pdf`](observatorio_laboral.pdf).
+The `.pbix` (7.3 MB) is not stored in Git: **[download it from the `artifacts-v1` release](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/releases/download/artifacts-v1/observatorio-laboral-ec__bi__observatorio_laboral.pbix)**
+(or with `python scripts/artifacts.py fetch --project observatorio-laboral-ec` from the repository root, which checks its
+SHA-256) and open it with Power BI Desktop (free). On refresh it asks for the `bi_lector` password: the file **stores no
+passwords**. It is also exported to [`observatorio_laboral.pdf`](observatorio_laboral.pdf).
 
-| Página | Visuales |
+| Page | Visuals |
 |---|---|
-| **1 · Resumen** | 5 tarjetas del último mes (participación, empleo adecuado, subempleo, desempleo, informalidad); líneas de desempleo, subempleo y empleo adecuado de enero de 2023 al último mes |
-| **2 · Brechas** | Columnas por sexo y por área (desempleo, empleo adecuado, informalidad del último mes); ingreso medio de los últimos 12 meses por nivel de instrucción y sexo |
-| **3 · Territorio** | Barras por provincia con informalidad y desempleo **acumulados 12 meses**; tabla con encuestados acumulados (de 2.979 en Galápagos a 46.189 en Pichincha); aviso de representatividad en el título |
-| **4 · Calidad** | Tabla mensual de `indicadores_nacionales`; encuestados por mes; nota sobre la prueba contra las cifras oficiales del INEC y los tests de dbt del pipeline semanal |
+| **1 · Summary** | 5 cards for the latest month (participation, adequate employment, underemployment, unemployment, informality); lines for unemployment, underemployment and adequate employment from January 2023 to the latest month |
+| **2 · Gaps** | Columns by sex and by area (unemployment, adequate employment, informality for the latest month); average income over the last 12 months by education level and sex |
+| **3 · Territory** | Bars by province with informality and unemployment **over a rolling 12 months**; a table with accumulated respondents (from 2,979 in Galápagos to 46,189 in Pichincha); representativeness warning in the title |
+| **4 · Quality** | Monthly table of `indicadores_nacionales`; respondents per month; a note on the test against INEC's official figures and the dbt tests of the weekly pipeline |
 
-![Resumen](capturas/1_resumen.png)
-![Brechas](capturas/2_brechas.png)
-![Territorio](capturas/3_territorio.png)
-![Calidad](capturas/4_calidad.png)
+![Summary](capturas/1_resumen.png)
+![Gaps](capturas/2_brechas.png)
+![Territory](capturas/3_territorio.png)
+![Quality](capturas/4_calidad.png)
 
-Lo que se ve en los datos (último corte): informalidad del 52,8 % nacional, pero del 83 % en Pastaza, Morona
-Santiago y Napo frente al 27 % en Pichincha; las mujeres tienen más desempleo y menos empleo adecuado que los
-hombres; y el ingreso medio de un hombre con educación superior (869 USD) supera en 116 USD al de una mujer con el
-mismo nivel (753 USD).
+What the data show (latest cut): national informality of 52.8%, but 83% in Pastaza, Morona Santiago and Napo vs. 27% in
+Pichincha; women have more unemployment and less adequate employment than men; and the average income of a man with higher
+education (869 USD) is 116 USD above that of a woman with the same level (753 USD).
 
-## Data Studio (antes Looker Studio) · versión pública en vivo
+## Data Studio (formerly Looker Studio) · live public version
 
-**👉 [Abrir el tablero público](https://datastudio.google.com/reporting/a932a4c2-ecc6-4148-afd1-df75157ebdb0)**
-(no requiere cuenta; los datos se leen en vivo desde Neon).
+**👉 [Open the public dashboard](https://datastudio.google.com/reporting/a932a4c2-ecc6-4148-afd1-df75157ebdb0)** (no account
+needed; data are read live from Neon). The dashboard itself is in Spanish.
 
-Contenido: tarjetas de desempleo, empleo adecuado, subempleo, informalidad y participación; serie mensual
-desde enero de 2023; filtros de periodo, sexo y área; nota de fuente y representatividad.
+Contents: cards for unemployment, adequate employment, underemployment, informality and participation; a monthly series since
+January 2023; filters for period, sex and area; a source and representativeness note.
 
-Cómo se conectó:
-- Conector **PostgreSQL** de Google → host de Neon, puerto 5432, base `neondb`, usuario **`bi_lector`** (solo lectura).
-- **SSL activado** con el certificado raíz público de Neon (*ISRG Root X1*, de Let's Encrypt). Data Studio exige subir
-  el certificado del servidor cuando se activa SSL.
-- **Consulta personalizada** `select … from marts.bi_mercado_laboral`: el selector de tablas del conector solo
-  lista el esquema `public`, y `bi_lector` únicamente puede leer `marts`.
-- Credenciales del propietario guardadas en la fuente: quien abre el enlace ve el tablero, pero no los datos de
-  conexión.
+How it was connected:
+- Google's **PostgreSQL** connector → Neon host, port 5432, database `neondb`, user **`bi_lector`** (read-only).
+- **SSL enabled** with Neon's public root certificate (*ISRG Root X1*, from Let's Encrypt). Data Studio requires uploading the
+  server certificate when SSL is enabled.
+- **Custom query** `select … from marts.bi_mercado_laboral`: the connector's table picker only lists the `public` schema, and
+  `bi_lector` can only read `marts`.
+- Owner's credentials stored in the data source: whoever opens the link sees the dashboard, but not the connection details.
 
-Campos calculados (tipo **Porcentaje**; el ingreso en **USD**):
+Calculated fields (type **Percent**; income in **USD**):
 
 ```
 Tasa de desempleo            = SUM(desempleo) / SUM(pea)
@@ -110,6 +111,6 @@ Tasa de participacion global = SUM(pea) / SUM(pet)
 Ingreso laboral medio        = SUM(ingreso_laboral_total) / SUM(empleo_con_ingreso)
 ```
 
-- *La fecha se usa como «Año-mes»*: con el tipo Fecha (día) la serie temporal dibujaba picos hasta cero entre meses.
-- *«Access blocked: Error 400 invalid_scope»* al autorizar Data Studio desde el navegador integrado de una aplicación:
-  Google solo concede ese permiso en navegadores normales (Chrome, Edge). Se hizo desde Chrome.
+- *The date is used as "Year-month"*: with the Date (day) type the time series drew spikes down to zero between months.
+- *"Access blocked: Error 400 invalid_scope"* when authorizing Data Studio from an application's embedded browser: Google only
+  grants that permission in regular browsers (Chrome, Edge). It was done from Chrome.

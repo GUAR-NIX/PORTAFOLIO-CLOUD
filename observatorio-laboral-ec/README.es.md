@@ -161,4 +161,4 @@ tests/              Tests de Python (50)
 
 Código bajo [MIT](LICENSE). Datos: **INEC**, Encuesta Nacional de Empleo, Desempleo y Subempleo (ENEMDU). Conservan
 los términos de uso de su publicador y no se redistribuyen en este repositorio: el proyecto los descarga desde la
-fuente oficial. El modelo publicado en `app/modelo/` no contiene microdatos, solo los árboles entrenados.
+fuente oficial. El modelo publicado (adjunto del Release `artifacts-v1`, que se descarga en `app/modelo/`) no contiene microdatos, solo los árboles entrenados.

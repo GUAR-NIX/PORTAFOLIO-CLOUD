@@ -1,49 +1,51 @@
-# Pronóstico a 3 meses · desempleo e informalidad
+🇺🇸 **English** · 🇪🇸 [Español](README.es.md)
 
-> Fase 7 del observatorio. Código: [`pronostico.py`](../../src/observatorio/pronostico.py) ·
-> ejecución: [`pronosticar_indicadores.py`](../../scripts/pronosticar_indicadores.py) ·
-> decisiones: [ADR-0006](../../docs/adr/ADR-0006-pronostico-desempleo.md).
+# 3-month forecast · unemployment and informality
 
-## Cómo se evaluó
-Serie mensual calculada desde los microdatos de la ENEMDU con la metodología oficial (41 meses, enero de 2023 a mayo
-de 2026). **Backtesting con origen móvil**: 12 veces, el modelo ve solo los meses anteriores y pronostica 1, 2 y 3
-meses adelante (pronósticos de abril de 2025 a mayo de 2026). Error medio absoluto (MAE) en **puntos porcentuales**.
+> Phase 7 of the observatory. Code: [`pronostico.py`](../../src/observatorio/pronostico.py) ·
+> run: [`pronosticar_indicadores.py`](../../scripts/pronosticar_indicadores.py) ·
+> decisions: [ADR-0006](../../docs/adr/ADR-0006-pronostico-desempleo.md) (Spanish).
 
-## Resultados
+## How it was evaluated
+A monthly series computed from the ENEMDU microdata with the official methodology (41 months, January 2023 to May 2026).
+**Rolling-origin backtesting**: 12 times, the model sees only the earlier months and forecasts 1, 2 and 3 months ahead
+(forecasts from April 2025 to May 2026). Mean absolute error (MAE) in **percentage points**.
 
-| Modelo | Desempleo · MAE (pp) | Informalidad · MAE (pp) |
+## Results
+
+| Model | Unemployment · MAE (pp) | Informality · MAE (pp) |
 |---|---|---|
-| **Media de los últimos 3 meses** | **0,242** | **1,392** |
-| Último valor (referencia) | 0,326 | 1,835 |
-| Suavizado exponencial | 0,336 | 1,488 |
-| SARIMA(1,0,0)(1,0,0)₁₂ | 0,380 | 6,168 |
-| Mismo mes del año anterior | 0,406 | 1,691 |
+| **Mean of the last 3 months** | **0.242** | **1.392** |
+| Last value (baseline) | 0.326 | 1.835 |
+| Exponential smoothing | 0.336 | 1.488 |
+| SARIMA(1,0,0)(1,0,0)₁₂ | 0.380 | 6.168 |
+| Same month last year | 0.406 | 1.691 |
 
-**Gana el modelo más simple**: promediar 3 meses reduce el error un **26 %** frente a repetir el último valor en el
-desempleo, y un 24 % en la informalidad. Con 41 meses y una serie con mucho ruido muestral (de 2,69 % a 3,82 % entre
-diciembre de 2024 y enero de 2025), suavizar ese ruido vale más que modelar estacionalidad. SARIMA, más complejo,
-queda peor y en la informalidad es inestable: por eso se compara siempre contra referencias simples.
+**The simplest model wins**: averaging 3 months cuts the error by **26%** against repeating the last value for unemployment,
+and by 24% for informality. With 41 months and a series with a lot of sampling noise (from 2.69% to 3.82% between December
+2024 and January 2025), smoothing out that noise is worth more than modeling seasonality. SARIMA, more complex, does worse and
+is unstable on informality: that is why models are always compared against simple baselines.
 
-## Pronóstico (junio a agosto de 2026)
+## Forecast (June to August 2026)
 
-| Mes | Desempleo | Intervalo 80 % | Informalidad | Intervalo 80 % |
+| Month | Unemployment | 80% interval | Informality | 80% interval |
 |---|---|---|---|---|
-| jun-2026 | 3,03 % | 2,58 – 3,47 | 54,97 % | 52,75 – 57,18 |
-| jul-2026 | 3,03 % | 2,60 – 3,46 | 54,97 % | 52,69 – 57,24 |
-| ago-2026 | 3,03 % | 2,66 – 3,40 | 54,97 % | 53,27 – 56,66 |
+| Jun 2026 | 3.03% | 2.58 – 3.47 | 54.97% | 52.75 – 57.18 |
+| Jul 2026 | 3.03% | 2.60 – 3.46 | 54.97% | 52.69 – 57.24 |
+| Aug 2026 | 3.03% | 2.66 – 3.40 | 54.97% | 53.27 – 56.66 |
 
-Los intervalos son **empíricos**: el cuantil 80 % de los errores reales del backtest para cada horizonte. Con 12
-errores por horizonte son orientativos.
+The intervals are **empirical**: the 80% quantile of the real backtest errors for each horizon. With 12 errors per horizon they
+are indicative.
 
-![Pronóstico del desempleo](pronostico_tasa_desempleo.png)
-![Pronóstico de la informalidad](pronostico_tasa_empleo_sector_informal.png)
+![Unemployment forecast](pronostico_tasa_desempleo.png)
+![Informality forecast](pronostico_tasa_empleo_sector_informal.png)
 
-## Comprobación futura
-Cuando el INEC publique junio, julio y agosto de 2026, el pipeline semanal los descargará y bastará con volver a
-ejecutar el script: el pronóstico de hoy quedará evaluado contra lo observado.
+## Future check
+When INEC publishes June, July and August 2026, the weekly pipeline will download them and re-running the script will be enough:
+today's forecast will be evaluated against what was observed.
 
-## Reproducir
+## Reproduce
 ```powershell
 pip install -r requirements-ml.txt
-$env:PYTHONPATH = "src"; python scripts/pronosticar_indicadores.py   # requiere la ingesta (Fase 2)
+$env:PYTHONPATH = "src"; python scripts/pronosticar_indicadores.py   # requires the ingestion (Phase 2)
 ```

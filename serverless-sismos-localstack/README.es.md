@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # 🌎 Alertas serverless de sismos · USGS → S3 → Lambda → DynamoDB → SNS
 

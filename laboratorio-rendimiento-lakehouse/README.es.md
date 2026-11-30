@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # Laboratorio de rendimiento de formatos de lakehouse · TPC-H SF10 · Parquet vs Delta Lake · DuckDB + DataFusion
 

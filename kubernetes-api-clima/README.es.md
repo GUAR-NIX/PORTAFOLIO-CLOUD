@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # ☁️ API de clima del Ecuador en Kubernetes · FastAPI, Helm y observabilidad
 

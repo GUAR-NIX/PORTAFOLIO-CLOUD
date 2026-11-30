@@ -7,7 +7,7 @@ Power BI es la herramienta de BI más pedida en las ofertas de analista en Ecuad
 cuenta laboral o educativa. El portafolio necesita además un enlace público que se abra sin instalar nada.
 
 ## Decisión
-- **Power BI Desktop**: informe principal (modelo de datos, medidas DAX, páginas por tema). Se versiona el `.pbix` y se
+- **Power BI Desktop**: informe principal (modelo de datos, medidas DAX, páginas por tema). El `.pbix` se publica en el Release `artifacts-v1` (fuera de Git, por tamaño) y se
   publica un PDF con capturas.
 - **Looker Studio**: versión pública del tablero, conectada a las tablas `marts`.
 - Ambos usan las mismas definiciones de KPI que dbt (una sola fuente de verdad).

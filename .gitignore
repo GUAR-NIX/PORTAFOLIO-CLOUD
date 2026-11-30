@@ -8,3 +8,12 @@ __pycache__/
 .vscode/
 Thumbs.db
 desktop.ini
+
+# Large artifacts (trained models, Power BI files, processed data) are not stored in Git.
+# They are published in the GitHub Release "artifacts-v1": see artifacts.json and scripts/artifacts.py.
+*.joblib
+*.npz
+*.npy
+*.onnx
+*.pt
+*.pbix

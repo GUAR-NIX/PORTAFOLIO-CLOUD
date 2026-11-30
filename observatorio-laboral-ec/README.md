@@ -203,4 +203,4 @@ python scripts/pronosticar_indicadores.py                                       
 
 Code under [MIT](LICENSE). Data: **INEC**, National Survey of Employment, Unemployment and Underemployment (ENEMDU). The
 data keep their publisher's terms of use and are not redistributed in this repository: the project downloads them from the
-official source. The model published in `app/modelo/` contains no microdata, only the trained trees.
+official source. The published model (an asset of the `artifacts-v1` release, downloaded to `app/modelo/`) contains no microdata, only the trained trees.

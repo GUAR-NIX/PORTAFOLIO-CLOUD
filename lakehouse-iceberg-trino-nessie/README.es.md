@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # 🧊 Lakehouse local con Apache Iceberg + Trino + Nessie sobre los pageviews de Wikipedia
 

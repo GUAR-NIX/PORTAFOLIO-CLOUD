@@ -216,7 +216,7 @@ creados en la consola, y la cuenta dueña no puede quitárselo (`permission deni
 permisos, se borró el rol y se creó con `CREATE ROLE … LOGIN PASSWORD` desde el SQL Editor, que nace sin privilegios.
 La contraseña se generó con `secrets` de Python (28 caracteres) y se guardó fuera del repositorio.
 
-**Informe de Power BI** ([`bi/observatorio_laboral.pbix`](../bi/observatorio_laboral.pbix), exportado a
+**Informe de Power BI** ([`observatorio_laboral.pbix`](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/releases/download/artifacts-v1/observatorio-laboral-ec__bi__observatorio_laboral.pbix), publicado en el Release `artifacts-v1`, exportado a
 [PDF](../bi/observatorio_laboral.pdf)). Conexión PostgreSQL a Neon en modo Importar con `bi_lector`; el navegador
 solo muestra las tablas de `marts`, lo que confirma los permisos. Se importan `bi_mercado_laboral` e
 `indicadores_nacionales`. Cuatro páginas: Resumen, Brechas, Territorio y Calidad (capturas en
@@ -359,7 +359,7 @@ SHAP), pronóstico a 3 meses con intervalo y tabla del backtesting, y ficha del 
 - Gráficos con Plotly y la paleta validada para daltonismo (azul observado/baja, naranja pronóstico, rojo sube),
   con *tooltips* y leyenda.
 - Probada en el navegador: las tres pestañas cargan; el perfil de ejemplo da 42 % frente al 54 % nacional.
-- Para publicarla sin microdatos, se versiona una copia del modelo en `app/modelo/` (4 MB) y la app lee los
+- Para publicarla sin microdatos, se publica una copia del modelo (4 MB) en el Release `artifacts-v1`, que la app descarga en `app/modelo/` al arrancar (verificando su SHA-256), y lee los
   resultados del pronóstico ya versionados en `reports/`.
 
 **Incidencias**

@@ -1,0 +1,16 @@
+{
+  "repository": "GUAR-NIX/PORTAFOLIO-CLOUD",
+  "release": "artifacts-v1",
+  "files": [
+    {
+      "path": "observatorio-laboral-ec/app/modelo/informalidad_lgbm.joblib",
+      "size": 3999817,
+      "sha256": "e2385d89aaca1c3371c5d812062fbc03f0febb065e640d32a26793b9e500413e"
+    },
+    {
+      "path": "observatorio-laboral-ec/bi/observatorio_laboral.pbix",
+      "size": 7676300,
+      "sha256": "d45520f4e7f990f441cf2337fa6c7f015ac6567eb7de2eb3fc7981e15b6b520b"
+    }
+  ]
+}

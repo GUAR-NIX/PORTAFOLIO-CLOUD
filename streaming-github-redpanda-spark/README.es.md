@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # Streaming en tiempo real de la actividad de GitHub · Redpanda + Spark Structured Streaming + Delta Lake
 
@@ -308,8 +308,3 @@ commits ni el objeto `pull_request`), y con eso se pierde el lenguaje del reposi
 licencia y los términos de su fuente, los de la tabla de arriba. La muestra de pruebas `data/muestra/` contiene
 eventos públicos reales de GH Archive cuyos correos de commit se reemplazaron por un hash (`u…@ejemplo.invalid`,
 ver `scripts/crear_muestra.py`); los nombres de usuario de GitHub, que son públicos, se conservan.
-
-## Parte de un portafolio
-
-Proyecto 21 de 30. Los proyectos originales (SQL, Python, ML, IA y Cloud) usan las importaciones de la
-SENAE; este cambia a datos de eventos para mostrar procesamiento en tiempo real con garantías de entrega.

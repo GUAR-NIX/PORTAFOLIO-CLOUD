@@ -1,4 +1,4 @@
-🇪🇸 **Español** · 🇺🇸 [English (summary)](README.md)
+🇪🇸 **Español** · 🇺🇸 [English](README.md)
 
 # Ingesta diaria de APIs públicas con Apache Airflow · clima del Ecuador + Banco Mundial
 
@@ -279,11 +279,6 @@ Lecturas para decidir:
 
 `scripts/descargar_datos.py` baja los mismos datos a `data/raw/` sin Airflow (un mes por petición para ahorrar
 cuota).
-
-## Parte de un portafolio
-
-Proyecto 23 de 30. Los proyectos originales (SQL, Python, ML, IA y Cloud) usan las importaciones de la
-SENAE; este cambia de fuente para mostrar ingesta desde APIs con un orquestador.
 
 **Licencia.** El **código** de este repositorio es MIT ([LICENSE](LICENSE)). Los **datos** no lo son: siguen la
 licencia de su fuente, la que se cita en la tabla de arriba (CC BY 4.0 en ambos casos).

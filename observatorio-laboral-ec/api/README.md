@@ -1,16 +1,20 @@
-# API del modelo de informalidad
+🇺🇸 **English** · 🇪🇸 [Español](README.es.md)
 
-Sirve el modelo de la [Fase 6](../reports/modelo_informalidad/README.md). Código:
-[`src/observatorio/api.py`](../src/observatorio/api.py) · decisiones: [ADR-0007](../docs/adr/ADR-0007-mlops-api-docker.md).
+# Informality model API
 
-| Ruta | Qué devuelve |
+Serves the [Phase 6](../reports/modelo_informalidad/README.md) model. Code: [`src/observatorio/api.py`](../src/observatorio/api.py)
+· decisions: [ADR-0007](../docs/adr/ADR-0007-mlops-api-docker.md) (Spanish).
+
+| Route | What it returns |
 |---|---|
-| `GET /salud` | Estado y versión del modelo (`lgbm-AAAAMM`, último mes de datos) |
-| `GET /opciones` | Valores válidos de cada variable |
-| `POST /prediccion` | Probabilidad de informalidad y los 3 factores que más la suben y la bajan (SHAP) |
-| `GET /docs` | Documentación interactiva (Swagger) |
+| `GET /salud` | Health and model version (`lgbm-YYYYMM`, latest month of data) |
+| `GET /opciones` | Valid values for each variable |
+| `POST /prediccion` | Probability of informality and the 3 factors that raise and lower it the most (SHAP) |
+| `GET /docs` | Interactive documentation (Swagger) |
 
-## Ejemplo
+The field names and category values are in Spanish because they mirror the official survey (INEC's ENEMDU).
+
+## Example
 ```json
 POST /prediccion
 {"edad": 28, "sexo": "Mujer", "estado_civil": "Soltero(a)",
@@ -27,18 +31,18 @@ POST /prediccion
                         {"variable": "nivel_instruccion", "valor": "Educación media/bachillerato", "efecto": -0.126}],
  "version_modelo": "lgbm-202605"}
 ```
-El mismo perfil con educación superior, trabajando como profesional en la enseñanza en Pichincha: **12,4 %**.
-Una categoría desconocida (por ejemplo, `"provincia": "Narnia"`) responde **422** con la lista de valores válidos.
+The same profile with higher education, working as a teaching professional in Pichincha: **12.4%**. An unknown category (for
+example, `"provincia": "Narnia"`) returns **422** with the list of valid values.
 
-## Ejecutar
+## Run
 ```powershell
-# En local (requiere el modelo: python scripts/entrenar_informalidad.py)
+# Locally (requires the model: python scripts/entrenar_informalidad.py)
 pip install -r requirements-api.txt
 $env:PYTHONPATH = "src"; uvicorn observatorio.api:app --reload      # http://127.0.0.1:8000/docs
 
-# Con Docker (desde observatorio-laboral-ec/)
+# With Docker (from observatorio-laboral-ec/)
 docker build -f api/Dockerfile -t observatorio-api .
 docker run -p 8000:8000 observatorio-api
 ```
-La imagen se construye y se prueba en cada cambio del modelo o de la API con el workflow
-[`observatorio-laboral-ec-modelo.yml`](../../.github/workflows/observatorio-laboral-ec-modelo.yml).
+The image is built and tested on every change to the model or the API by the
+[`observatorio-laboral-ec-modelo.yml`](../../.github/workflows/observatorio-laboral-ec-modelo.yml) workflow.

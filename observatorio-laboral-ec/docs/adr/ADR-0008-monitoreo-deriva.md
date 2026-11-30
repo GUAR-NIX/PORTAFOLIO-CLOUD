@@ -20,4 +20,4 @@ si la población cambió lo suficiente como para que el modelo de informalidad d
 ## Consecuencias
 - La provincia muestra siempre el PSI más alto por la falta de representatividad mensual; se documenta para no
   confundirla con un cambio real.
-- El monitor usa la copia publicada del modelo (`app/modelo/`); si se reentrena, hay que actualizarla.
+- El monitor usa la copia publicada del modelo (`app/modelo/`, descargada del Release `artifacts-v1`); si se reentrena, hay que subir la nueva versión al Release y actualizar `artifacts.json` y el SHA-256 de `prediccion.py`.

@@ -1,28 +1,30 @@
-# Monitor de deriva del modelo de informalidad
+🇺🇸 **English** · 🇪🇸 [Español](README.es.md)
 
-> Fase 10. Código: [`monitoreo.py`](../../src/observatorio/monitoreo.py) ·
-> ejecución: [`monitorear_deriva.py`](../../scripts/monitorear_deriva.py) ·
-> decisiones: [ADR-0008](../../docs/adr/ADR-0008-monitoreo-deriva.md).
+# Drift monitor for the informality model
 
-Cada lunes, después de cargar los meses nuevos, el pipeline compara cada mes con el periodo de entrenamiento y
-publica el resultado en el resumen de GitHub Actions.
+> Phase 10. Code: [`monitoreo.py`](../../src/observatorio/monitoreo.py) ·
+> run: [`monitorear_deriva.py`](../../scripts/monitorear_deriva.py) ·
+> decisions: [ADR-0008](../../docs/adr/ADR-0008-monitoreo-deriva.md) (Spanish).
 
-| Qué se mide | Cómo | Alerta |
+Every Monday, after loading the new months, the pipeline compares each month with the training period and publishes the result
+in the GitHub Actions run summary.
+
+| What is measured | How | Alert |
 |---|---|---|
-| **Deriva de datos** | PSI de cada variable (edad por deciles) con proporciones ponderadas por el factor de expansión | 0,1–0,2 vigilar · > 0,2 deriva |
-| **Discriminación** | AUC ponderado del mes | < 0,88 → reentrenar |
-| **Calibración** | media móvil de 3 meses de (informalidad estimada − observada) | ≥ 1,5 puntos → reentrenar |
+| **Data drift** | PSI of each variable (age by deciles) with proportions weighted by the expansion factor | 0.1–0.2 watch · > 0.2 drift |
+| **Discrimination** | Weighted AUC for the month | < 0.88 → retrain |
+| **Calibration** | 3-month moving average of (estimated − observed informality) | ≥ 1.5 points → retrain |
 
-![Deriva y desempeño mes a mes](deriva_mensual.png)
+![Drift and performance month by month](deriva_mensual.png)
 
-## Estado actual (modelo `lgbm-202605`)
-- **Sin deriva** en los 12 meses posteriores al entrenamiento: PSI máximo entre 0,04 y 0,10.
-- La variable que más se mueve es siempre la **provincia**: la muestra mensual no es representativa por provincia,
-  así que su composición oscila de un mes a otro sin que cambie la población. Abril de 2026 llegó a 0,101
-  («vigilar») y volvió a 0,069 en mayo.
-- **AUC entre 0,90 y 0,92** fuera del entrenamiento, por encima del mínimo de 0,88.
-- **Calibración**: abril de 2026 se desvió 1,9 puntos en un solo mes (55,8 % observado frente a 53,8 % estimado),
-  pero marzo y mayo coinciden; la media de 3 meses queda por debajo del umbral. Por eso la regla usa la media
-  móvil: un mes ruidoso no debe disparar un reentrenamiento.
+## Current status (model `lgbm-202605`)
+- **No drift** in the 12 months after training: maximum PSI between 0.04 and 0.10.
+- The variable that moves most is always the **province**: the monthly sample is not representative by province, so its
+  composition swings from one month to the next without the population changing. April 2026 reached 0.101 ("watch") and went
+  back to 0.069 in May.
+- **AUC between 0.90 and 0.92** outside training, above the 0.88 minimum.
+- **Calibration**: April 2026 deviated 1.9 points in a single month (55.8% observed vs. 53.8% estimated), but March and May
+  match; the 3-month average stays below the threshold. That is why the rule uses the moving average: one noisy month should
+  not trigger a retrain.
 
-Detalle por mes en [`deriva_mensual.csv`](deriva_mensual.csv) y resumen en [`resumen.json`](resumen.json).
+Per-month detail in [`deriva_mensual.csv`](deriva_mensual.csv) and summary in [`resumen.json`](resumen.json).
