@@ -65,6 +65,13 @@ descarga desde la fuente oficial. Los archivos grandes (el modelo publicado del 
 adjuntos del [Release `artifacts-v1`](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/releases/tag/artifacts-v1), listados con su
 SHA-256 en [`artifacts.json`](artifacts.json) y se descargan con `python scripts/artifacts.py fetch`.
 
+## Historial del repositorio
+
+Los seis primeros proyectos (Airflow, Kubernetes, lakehouse, Dagster, serverless y streaming) los trabajé en local, en
+mi computadora, y los publiqué juntos en un primer commit el 8 de noviembre de 2026, así que su historial empieza ahí.
+El [observatorio laboral](observatorio-laboral-ec/README.es.md) se construyó en este repositorio con un commit por fase
+([historial](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/commits/main/observatorio-laboral-ec)).
+
 ## Autor
 
 **Erick Guarnizo** · [LinkedIn](https://www.linkedin.com/in/erick-g-571a7b3b4) · [Perfil de GitHub](https://github.com/GUAR-NIX)

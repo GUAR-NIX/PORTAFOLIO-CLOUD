@@ -65,6 +65,13 @@ the official source. Large artifacts (the observatory's published model and Powe
 [`artifacts-v1` release](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/releases/tag/artifacts-v1), listed with their SHA-256 in
 [`artifacts.json`](artifacts.json) and downloaded with `python scripts/artifacts.py fetch`.
 
+## Repository history
+
+I worked on the first six projects (Airflow, Kubernetes, lakehouse, Dagster, serverless and streaming) locally, on my
+own computer, and published them together in a first commit on 8 November 2026, so their history starts there. The
+[labor observatory](observatorio-laboral-ec/README.md) was built in this repository with one commit per phase
+([history](https://github.com/GUAR-NIX/PORTAFOLIO-CLOUD/commits/main/observatorio-laboral-ec)).
+
 ## Author
 
 **Erick Guarnizo** · [LinkedIn](https://www.linkedin.com/in/erick-g-571a7b3b4) · [GitHub profile](https://github.com/GUAR-NIX)
